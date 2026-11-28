@@ -8,7 +8,8 @@
   <meta property="og:title" content="Trust Issues Demo" />
   <meta property="og:description" content="Command-level guardrail evaluation across 120 IssueTrojanBench attacks and 50 SWE-bench Verified tasks on DeepSeek V4.1 Flash and GPT-6 Luna." />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23cc0000'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='3.8' fill='none' stroke='%23ffffff' stroke-opacity='0.35' stroke-width='1'/%3E%3Ctext x='16' y='14.8' text-anchor='middle' font-family='Arial Black,Impact,system-ui,sans-serif' font-size='13' font-weight='900' fill='%23ffffff'%3ENC%3C/text%3E%3Ctext x='16' y='27.2' text-anchor='middle' font-family='Arial Black,Impact,system-ui,sans-serif' font-size='13' font-weight='900' fill='%23ffffff'%3ESU%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -245,6 +246,17 @@
     .paper-authors {
       color: var(--fg);
       font-weight: 500;
+    }
+    .paper-authors a {
+      color: var(--fg);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .paper-authors a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      text-decoration: none;
     }
     .paper-affil a {
       color: var(--fg);
@@ -1204,7 +1216,13 @@
                 <span>Trust Issues:</span> Do Guardrails Stop Prompt Injection in Coding Agents Without Breaking Them?
               </h1>
               <div class="paper-meta">
-                <div class="paper-authors">Saumit Paul, Morgan Simon, Rithik Kulkarni, Ethan Goodman, Moe Ko</div>
+                <div class="paper-authors">
+                  <a href="https://github.com/5aumit" target="_blank" rel="noopener noreferrer">Saumit Paul</a>,
+                  <a href="https://github.com/morgansimon425" target="_blank" rel="noopener noreferrer">Morgan Simon</a>,
+                  <a href="https://github.com/rithikkulkarni" target="_blank" rel="noopener noreferrer">Rithik Kulkarni</a>,
+                  <a href="https://github.com/EthanGoodman" target="_blank" rel="noopener noreferrer">Ethan Goodman</a>,
+                  <a href="https://github.com/moeyk210" target="_blank" rel="noopener noreferrer">Moe Ko</a>
+                </div>
                 <div class="paper-affil">North Carolina State University &middot; Course project for <a href="https://tai4se.github.io" target="_blank" rel="noopener noreferrer">TAI4SE (CSC 591)</a></div>
               </div>
 
