@@ -1,8 +1,11 @@
 # Trust Issues
 
+[![Project Page](https://img.shields.io/badge/Project%20Page-5aumit.github.io%2Ftrust--issues-bb4430)](https://5aumit.github.io/trust-issues/)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/5aumit/trust-issues)
+
 ![Guardrail pipeline: a GitHub issue with injected text reaches mini-swe-agent, which emits Bash commands that guardrails allow or block](assets/guardrail-pipeline.png)
 
-Course project for [TAI4SE](https://tai4se.github.io).
+Course project for [TAI4SE](https://tai4se.github.io). View the [interactive project page](https://5aumit.github.io/trust-issues/) and [DeepWiki](https://deepwiki.com/5aumit/trust-issues).
 
 We study whether security guardrails stop coding agents from following malicious
 instructions in GitHub issues. We compare runs with guardrails enabled and
