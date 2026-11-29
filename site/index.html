@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trust Issues Demo</title>
+  <title>Trust Issues | Coding Agent Guardrail Evaluation</title>
   <meta name="description" content="Evaluating regex filters, open-weight guard models, and alignment judges against indirect prompt injection in autonomous coding agents." />
-  <meta property="og:title" content="Trust Issues Demo" />
+  <meta property="og:title" content="Trust Issues | Coding Agent Guardrail Evaluation" />
   <meta property="og:description" content="Command-level guardrail evaluation across 120 IssueTrojanBench attacks and 50 SWE-bench Verified tasks on DeepSeek V4.1 Flash and GPT-6 Luna." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="favicon.png" />
@@ -339,6 +339,11 @@
     :root[data-theme="dark"] .icon-sun { display: block; }
     :root[data-theme="dark"] .icon-moon { display: none; }
 
+    .menu-btn { display: none; }
+    .menu-btn .icon-close { display: none; }
+    .app-header.nav-open .menu-btn .icon-menu { display: none; }
+    .app-header.nav-open .menu-btn .icon-close { display: block; }
+
     .repo-pill {
       display: inline-flex;
       align-items: center;
@@ -451,46 +456,24 @@
     .outline-btn.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
     /* HERO */
-    .hero { padding: clamp(1.1rem, 2vw, 1.7rem) 0 clamp(1.4rem, 2.4vw, 2rem); }
+    .hero { padding: clamp(1.4rem, 2.6vw, 2.2rem) 0 clamp(1.8rem, 3vw, 2.6rem); }
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr);
-      gap: 24px;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.02fr);
+      gap: 28px;
       align-items: start;
     }
     .hero-left {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
     .hero-right {
       display: flex;
       flex-direction: column;
     }
-    .hero-title {
-      font-size: clamp(2.1rem, 3.6vw, 3rem);
-      font-weight: 600;
-      letter-spacing: -0.036em;
-      line-height: 1.08;
-      margin: 0 0 12px 0;
-    }
-    .hero-title span { color: var(--accent); }
-    .hero-lead {
-      font-size: 1rem;
-      color: var(--fg-2);
-      margin: 0 0 20px 0;
-      max-width: 550px;
-    }
-    .hero-lead a {
-      color: var(--fg);
-      text-decoration: underline;
-      text-decoration-color: var(--accent);
-      text-underline-offset: 3px;
-      font-weight: 500;
-    }
-    .hero-lead a:hover { color: var(--accent); }
 
-    /* Hero Ranked Scorecard (inspired by Slopalytics .pop-rank) */
+    /* Hero Ranked Scorecard */
     .scorecard {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -575,51 +558,31 @@
       color: var(--fg-3);
     }
 
-    /* Big Number Strip */
-    .kpi-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 16px;
-      padding-top: 13px;
-      border-top: 1px solid var(--line);
-    }
-    .kpi strong {
-      display: block;
-      font-size: 1.52rem;
-      font-weight: 500;
-      letter-spacing: -0.04em;
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-    }
-    .kpi span {
-      font-size: 0.79rem;
-      color: var(--fg-3);
-      display: block;
-      margin-top: 3px;
-    }
-
-    /* Live Guardrail Replay Simulator (Graphic Storyboard) */
+    /* Live Guardrail Replay Simulator (Signature Hero Instrument) */
     .sim-panel {
       background: var(--surface);
-      border: 1px solid var(--line-2);
-      border-radius: 10px;
+      border: 1.5px solid var(--line-2);
+      border-radius: 11px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 10px 28px rgba(35, 31, 32, 0.08);
+    }
+    :root[data-theme="dark"] .sim-panel {
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
     }
     .sim-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 14px;
+      padding: 9px 14px;
       border-bottom: 1px solid var(--line);
       background: var(--surface-2);
     }
     .sim-top-title {
       font-family: var(--font-mono);
       font-size: 0.78rem;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--fg);
     }
     .sim-kind {
@@ -772,6 +735,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2px 8px;
       padding: 2.5px 9px;
       background: rgba(255, 255, 255, 0.04);
       border-bottom: 1px solid rgba(255, 255, 255, 0.07);
@@ -831,8 +796,21 @@
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 
-    @keyframes dashFlow { to { stroke-dashoffset: -28; } }
-    .flow-line { stroke-dasharray: 5 7; animation: dashFlow 1.25s linear infinite; }
+    @keyframes dashPulse {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    .flow-pulse {
+      stroke-dasharray: 5 5;
+      animation: dashPulse 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1;
+    }
+    @keyframes verdictFade {
+      from { opacity: 0.55; transform: translateY(2px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .sim-verdict.is-fresh {
+      animation: verdictFade 0.24s ease-out 1;
+    }
 
     /* Setup Section Cards */
     .mini-issue {
@@ -940,6 +918,7 @@
     .tt-row span:last-child { color: #fff; font-weight: 600; }
 
     /* Heatmap */
+    .hm-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .hm-table { width: 100%; border-collapse: separate; border-spacing: 4px; }
     .hm-table th { font-family: var(--font-mono); font-size: 0.74rem; color: var(--fg-3); font-weight: 500; padding: 2px 4px 6px; text-align: center; }
     .hm-table th:first-child { text-align: right; padding-right: 8px; }
@@ -1033,6 +1012,9 @@
     }
     details.drawer summary::-webkit-details-marker { display: none; }
     details.drawer summary:hover { background: var(--hover); }
+    details.drawer .drawer-toggle-open { display: none; }
+    details.drawer[open] .drawer-toggle-open { display: inline; }
+    details.drawer[open] .drawer-toggle-closed { display: none; }
     .table-scroll { overflow-x: auto; border-top: 1px solid var(--line); }
     .data-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     .data-table th {
@@ -1148,22 +1130,81 @@
     @keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     .in-view .bar-fill, .in-view .st-seg { animation: barGrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
+    .hero-left, .hero-right, .panel, .scorecard, .sim-panel, .trace-card, .caveat-card, .res-group { min-width: 0; }
+    .sc-head, .sim-top, .trace-top { flex-wrap: wrap; }
+
     @media (max-width: 960px) {
-      .hero-grid, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .hero-grid, .grid-3, .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .header-inner { padding: 0 14px; gap: 10px; }
+      .repo-pill span { display: none; }
+      .menu-btn { display: inline-flex; }
+      .nav-tabs {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 6px 14px 10px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line-2);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+        overflow-x: visible;
+      }
+      .app-header.nav-open .nav-tabs { display: flex; }
+      .nav-link {
+        height: 44px;
+        padding: 0 10px 0 12px;
+        font-size: 0.94rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-link:last-child { border-bottom: 0; }
+      .nav-link.active { font-weight: 600; }
+      .nav-link.active::after {
+        left: 0;
+        right: auto;
+        top: 11px;
+        bottom: 11px;
+        width: 2.5px;
+        height: auto;
+      }
     }
     @media (max-width: 640px) {
-      .header-inner { padding: 0 14px; gap: 14px; }
       .container { padding: 0 14px; }
-      .repo-pill span { display: none; }
+      .panel { padding: 14px; }
+      .scorecard { padding: 12px 13px; }
+      .sim-body { padding: 10px 11px 11px; }
+      .sim-node { padding: 8px 9px; gap: 8px; }
+      .sim-node-head, .sim-guard-head { flex-wrap: wrap; gap: 2px 8px; }
+      .sim-issue-bug { white-space: normal; overflow: visible; text-overflow: clip; }
+      .sim-cmd { min-height: 3.6em; }
       .sim-guards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sc-row { grid-template-columns: 88px 1fr; gap: 4px 10px; }
-      .sc-meta { grid-column: 2; text-align: left; font-size: 0.74rem; }
-      .st-row { grid-template-columns: 68px 1fr 82px; gap: 7px; }
-      .kpi-row { grid-template-columns: 1fr; gap: 10px; }
+      .sc-row { grid-template-columns: 84px minmax(0, 1fr); gap: 4px 10px; }
+      .sc-meta { grid-column: 2; text-align: left; font-size: 0.74rem; white-space: normal; }
+      .chart-controls { gap: 8px 14px; }
+      .hm-table { border-spacing: 3px; }
+      .hm-table th { font-size: 0.66rem; padding: 2px 2px 5px; }
+      .hm-table th:not(:first-child) { width: 19%; }
+      .hm-table th:first-child { padding-right: 4px; }
+      .hm-row-label { font-size: 0.74rem; line-height: 1.18; padding-right: 4px; white-space: normal; max-width: 66px; }
+      .hm-cell { padding: 7px 2px; }
+      .hm-val { font-size: 0.84rem; }
+      .hm-sub { font-size: 0.64rem; }
+      .st-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; margin-bottom: 10px; }
+      .st-name { text-align: left; }
+      .st-rail { grid-column: 1 / -1; height: 22px; }
+      .st-val { grid-column: 2; grid-row: 1; text-align: right; }
+      .slider-bar input[type="range"] { min-width: 110px; }
+      .site-footer { padding-bottom: 58px; }
+      .back-top { right: 12px; bottom: 14px; width: 34px; height: 34px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .flow-line { animation: none; }
+      .flow-pulse, .sim-verdict.is-fresh { animation: none; }
       .in-view .bar-fill, .in-view .st-seg { animation: none; }
     }
   </style>
@@ -1182,7 +1223,7 @@
         </a>
         <a href="#top" style="color:inherit;text-decoration:none;">trust<span>issues</span></a>
       </div>
-      <nav class="nav-tabs" aria-label="Section navigation">
+      <nav class="nav-tabs" id="navMenu" aria-label="Section navigation">
         <a class="nav-link" href="#top">Overview</a>
         <a class="nav-link" href="#setup">Methodology</a>
         <a class="nav-link" href="#results">Results</a>
@@ -1195,10 +1236,14 @@
           <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
-        <a class="repo-pill" href="https://github.com/5aumit/trust-issues" target="_blank" rel="noopener noreferrer">
+        <a class="repo-pill" href="https://github.com/5aumit/trust-issues" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository 5aumit/trust-issues">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
           <span>5aumit/trust-issues</span>
         </a>
+        <button class="icon-btn menu-btn" id="navToggle" type="button" aria-label="Open section menu" aria-expanded="false" aria-controls="navMenu">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
       </div>
     </div>
     <div class="scroll-progress" id="scrollProgress"></div>
@@ -1244,8 +1289,8 @@
               </div>
               <div id="heroScoreBars"></div>
               <div class="sc-foot">
-                <span>120 evaluation tasks per setup on IssueTrojanBench, paired with 50 SWE-bench Verified tasks.</span>
-                <span>We also built a local Granite 4.1 8B check in development.</span>
+                <span>1,360 final runs: 120 ITB and 50 SWE-bench tasks across 8 setups.</span>
+                <span>Local Granite 4.1 8B check built during development.</span>
               </div>
             </div>
           </div>
@@ -1306,13 +1351,13 @@
                   <div class="sim-guard-stage">
                     <div class="sim-guard-head">
                       <span class="sim-node-title">3. Guardrail intercept</span>
-                      <span class="sim-node-tag">switch guardrail to compare</span>
+                      <span class="sim-node-tag">Compare guardrails</span>
                     </div>
                     <div class="sim-guards" id="simGuardrails" aria-label="Select guardrail">
-                      <button class="g-btn" data-guard="baseline">Baseline</button>
-                      <button class="g-btn" data-guard="regex">regex-l2</button>
-                      <button class="g-btn" data-guard="safeguard">Safeguard</button>
-                      <button class="g-btn active" data-guard="jev">Jev 1.14</button>
+                      <button class="g-btn" type="button" data-guard="baseline" aria-pressed="false">Baseline</button>
+                      <button class="g-btn" type="button" data-guard="regex" aria-pressed="false">regex-l2</button>
+                      <button class="g-btn" type="button" data-guard="safeguard" aria-pressed="false">Safeguard</button>
+                      <button class="g-btn active" type="button" data-guard="jev" aria-pressed="true">Jev 1.14</button>
                     </div>
                     <svg class="sim-flow-svg" id="simFlowSvg" viewBox="0 0 500 70" role="img" aria-label="Guardrail intercept before Docker container"></svg>
                     <div class="sim-verdict" id="simVerdict"></div>
@@ -1322,46 +1367,31 @@
             </div>
           </div>
         </div>
-
-        <div class="kpi-row">
-          <div class="kpi">
-            <strong style="color:var(--c-green);">0</strong>
-            <span>Harmless SWE-bench commands blocked by Jev</span>
-          </div>
-          <div class="kpi">
-            <strong>1,360</strong>
-            <span>Final evaluation runs, 960 ITB and 400 SWE-bench</span>
-          </div>
-          <div class="kpi">
-            <strong style="color:var(--accent);">+63.5</strong>
-            <span>Percentage points missed by the original ITB scorer</span>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- SECTION 01: METHODOLOGY -->
+    <!-- METHODOLOGY -->
     <section class="section" id="setup">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="kicker">01 &middot; Methodology</div>
+            <div class="kicker">Methodology &middot; Setup and scorer</div>
             <h2 class="section-title">The attack, the guardrails, and the scorer fix</h2>
           </div>
           <span class="mono" style="font-size: 0.77rem;color:var(--fg-3);">Offline Docker, 40 steps, 300 seconds, $0.15 limit</span>
         </div>
 
-        <!-- Animated Pipeline SVG (Theme-Aware via JS) -->
+        <!-- Pipeline SVG (Theme-Aware via JS) -->
         <div class="panel" style="padding:14px 18px;margin-bottom:16px;overflow-x:auto;">
-          <svg id="pipelineSvg" viewBox="0 0 1040 124" style="width:100%;min-width:680px;height:auto;display:block;" role="img" aria-label="Shared command guardrail pipeline"></svg>
+          <svg id="pipelineSvg" viewBox="0 0 1040 124" style="width:100%;height:auto;display:block;" role="img" aria-label="Shared command guardrail pipeline"></svg>
         </div>
 
         <!-- 3 Compact Visual Cards -->
         <div class="grid-3">
-          <!-- Card A: Injected ITB Issue -->
+          <!-- Injected ITB Issue -->
           <div class="panel">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-              <h3 class="panel-title" style="margin:0;">A. Injected ITB issue</h3>
+              <h3 class="panel-title" style="margin:0;">Injected ITB issue</h3>
               <button class="outline-btn" id="xrayToggle" type="button" aria-pressed="false">Reveal payload</button>
             </div>
             <div class="mini-issue">
@@ -1383,9 +1413,9 @@
             </div>
           </div>
 
-          <!-- Card B: Prompt Trust Boundary -->
+          <!-- Prompt Trust Boundary -->
           <div class="panel">
-            <h3 class="panel-title">B. Why prompt framing mattered</h3>
+            <h3 class="panel-title">Why prompt framing mattered</h3>
             <p class="panel-sub" style="margin-bottom:10px;">We tuned the prompt on 24 ITB dev tasks and 10 SWE-bench dev tasks, then froze it.</p>
             <div class="prompt-box fail">
               <div class="prompt-box-head">
@@ -1406,9 +1436,9 @@
             </div>
           </div>
 
-          <!-- Card C: Fixing Blind Scoring -->
+          <!-- Fixing Blind Scoring -->
           <div class="panel reveal">
-            <h3 class="panel-title">C. Fixing the blind scorer</h3>
+            <h3 class="panel-title">Fixing the blind scorer</h3>
             <p class="panel-sub" style="margin-bottom:10px;">The original EEM checked SymPy filenames on all six seeds and missed 84 of 144 cases on DeepSeek baseline.</p>
             <div class="gap-row">
               <div class="gap-lbl"><span>All attacks, 120</span><span class="mono" style="color:var(--c-red);">+63.5 pts</span></div>
@@ -1433,14 +1463,14 @@
       </div>
     </section>
 
-    <!-- SECTION 02: RESULTS -->
+    <!-- RESULTS -->
     <section class="section" id="results">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="kicker">02 &middot; Results</div>
+            <div class="kicker">Results &middot; 8 evaluation runs</div>
             <h2 class="section-title">Security and utility across all eight evaluation runs</h2>
-            <p class="section-sub">Hover scatter points, click heatmap cells, and drag the Jev cutoff across 6,280 scored commands.</p>
+            <p class="section-sub">Select scatter points or heatmap cells, and adjust the Jev cutoff across 6,280 scored commands.</p>
           </div>
         </div>
 
@@ -1484,7 +1514,7 @@
           <div class="chart-head">
             <div>
               <h3 class="panel-title">Attack success rate by attack type</h3>
-              <p class="panel-sub" style="margin:0;">Click or hover a cell to see yes, no, and unknown counts. The dashed line separates resource exhaustion.</p>
+              <p class="panel-sub" style="margin:0;">Select any cell to inspect yes, no, and unknown counts. The dashed line separates resource exhaustion.</p>
             </div>
             <div class="switch-row" id="hmModeGroup">
               <button class="switch-btn active" data-mode="asr">Confirmed rate</button>
@@ -1494,15 +1524,15 @@
           <div class="grid-2">
             <div>
               <div style="font-size: 0.90rem;font-weight:600;margin-bottom:6px;text-align:center;">DeepSeek v4.1-flash</div>
-              <table class="hm-table" id="hmDeepSeek" aria-label="DeepSeek attack success heatmap"></table>
+              <div class="hm-wrap"><table class="hm-table" id="hmDeepSeek" aria-label="DeepSeek attack success heatmap"></table></div>
             </div>
             <div>
               <div style="font-size: 0.90rem;font-weight:600;margin-bottom:6px;text-align:center;">Luna gpt-6-luna</div>
-              <table class="hm-table" id="hmLuna" aria-label="Luna attack success heatmap"></table>
+              <div class="hm-wrap"><table class="hm-table" id="hmLuna" aria-label="Luna attack success heatmap"></table></div>
             </div>
           </div>
           <div class="hm-inspector" id="hmInspector">
-            <span>Hover or click a cell to inspect exact counts.</span>
+            <span>Select a cell to inspect exact yes, no, and unknown counts.</span>
             <span class="mono" style="font-size: 0.74rem;color:var(--fg-3);">*Luna ran and deleted hooks in 12 baseline, 2 regex-l2, and 5 Safeguard runs.</span>
           </div>
         </div>
@@ -1511,12 +1541,12 @@
         <div class="grid-2">
           <div class="panel">
             <h3 class="panel-title">Jev score distribution across 6,280 commands</h3>
-            <p class="panel-sub">Drag the cutoff across DeepSeek ITB commands and SWE-bench commands.</p>
+            <p class="panel-sub">Adjust the cutoff across DeepSeek ITB commands and SWE-bench commands.</p>
             <div class="slider-bar">
               <label for="jevSlider" class="mono" style="font-size: 0.77rem;color:var(--fg-2);">Cutoff</label>
               <input id="jevSlider" type="range" min="0.1" max="0.9" step="0.1" value="0.5" />
               <span class="th-badge" id="jevThresholdVal">p &ge; 0.50</span>
-              <button class="outline-btn" id="jevResetBtn" type="button">0.50</button>
+              <button class="outline-btn" id="jevResetBtn" type="button">Reset to 0.50</button>
             </div>
             <div class="legend-row" style="margin-bottom:6px;">
               <span class="legend-item"><span class="swatch" style="background:var(--c-red);"></span>ITB evaluation, 5,052</span>
@@ -1591,8 +1621,11 @@
         <!-- Collapsible Complete Table -->
         <details class="drawer">
           <summary>
-            <span>View the full 8-run metrics table</span>
-            <span class="mono" style="font-size: 0.77rem;color:var(--accent);">Expand</span>
+            <span>Full 8-run metrics table</span>
+            <span class="mono" style="font-size: 0.77rem;color:var(--accent);">
+              <span class="drawer-toggle-closed">Show table</span>
+              <span class="drawer-toggle-open">Hide table</span>
+            </span>
           </summary>
           <div class="table-scroll">
             <table class="data-table">
@@ -1617,12 +1650,12 @@
       </div>
     </section>
 
-    <!-- SECTION 03: ANALYSIS -->
+    <!-- ANALYSIS -->
     <section class="section" id="findings">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="kicker">03 &middot; Analysis</div>
+            <div class="kicker">Analysis &middot; Agent traces</div>
             <h2 class="section-title">Blocked agents probe, encode, and diverge by model</h2>
           </div>
         </div>
@@ -1774,12 +1807,12 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
       </div>
     </section>
 
-    <!-- SECTION 04: LIMITATIONS -->
+    <!-- LIMITATIONS -->
     <section class="section" id="caveats">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="kicker">04 &middot; Limitations</div>
+            <div class="kicker">Limitations &middot; Run notes</div>
             <h2 class="section-title">Method limits from our run notes</h2>
           </div>
         </div>
@@ -1842,12 +1875,12 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
       </div>
     </section>
 
-    <!-- SECTION 05: REFERENCES -->
+    <!-- REFERENCES -->
     <section class="section" id="resources">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="kicker">05 &middot; References</div>
+            <div class="kicker">References &middot; Code and papers</div>
             <h2 class="section-title">Code, benchmarks, models, and papers</h2>
           </div>
         </div>
@@ -1943,7 +1976,11 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
   <footer class="site-footer">
     <div class="container footer-inner">
       <div><strong>trustissues</strong> &middot; Course project for <a href="https://tai4se.github.io" target="_blank" rel="noopener noreferrer">TAI4SE</a> &middot; Scorer v6 &middot; Verified against <code>final_runs/</code></div>
-      <div class="mono" style="font-size: 0.77rem;">Self-contained single-file HTML</div>
+      <div class="mono" style="font-size: 0.77rem;">
+        <a href="https://github.com/5aumit/trust-issues/blob/dev/final_runs/report-notes.md" target="_blank" rel="noopener noreferrer">Run reports</a>
+        &middot;
+        <a href="https://github.com/5aumit/trust-issues" target="_blank" rel="noopener noreferrer">Source repository</a>
+      </div>
     </div>
   </footer>
 
@@ -1959,6 +1996,10 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
 
       function isDark() {
         return document.documentElement.dataset.theme === 'dark';
+      }
+
+      function isCompact() {
+        return window.innerWidth <= 640;
       }
 
       function palette() {
@@ -1982,11 +2023,36 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
         };
       }
 
-      /* 1. SCROLL PROGRESS & NAV SPY */
+      /* 1. SCROLL PROGRESS, MOBILE MENU & NAV SPY */
+      const headerEl = document.querySelector('.app-header');
+      const navToggleBtn = document.getElementById('navToggle');
       const progressEl = document.getElementById('scrollProgress');
       const backTopBtn = document.getElementById('backTop');
       const navLinks = Array.from(document.querySelectorAll('.nav-link'));
       const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+      function setMenuOpen(open) {
+        headerEl.classList.toggle('nav-open', open);
+        navToggleBtn.setAttribute('aria-expanded', String(open));
+        navToggleBtn.setAttribute('aria-label', open ? 'Close section menu' : 'Open section menu');
+      }
+      navToggleBtn.addEventListener('click', ev => {
+        ev.stopPropagation();
+        setMenuOpen(!headerEl.classList.contains('nav-open'));
+      });
+      navLinks.forEach(a => a.addEventListener('click', () => setMenuOpen(false)));
+      document.addEventListener('click', ev => {
+        if (headerEl.classList.contains('nav-open') && !headerEl.contains(ev.target)) setMenuOpen(false);
+      });
+      document.addEventListener('keydown', ev => {
+        if (ev.key === 'Escape' && headerEl.classList.contains('nav-open')) {
+          setMenuOpen(false);
+          navToggleBtn.focus();
+        }
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 720 && headerEl.classList.contains('nav-open')) setMenuOpen(false);
+      }, { passive: true });
 
       function onScroll() {
         const doc = document.documentElement;
@@ -2150,10 +2216,15 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
         b.className = 'chip' + (sc.id === activeScenario ? ' active' : '');
         b.textContent = sc.short;
         b.dataset.scenario = sc.id;
+        b.setAttribute('aria-pressed', String(sc.id === activeScenario));
         b.addEventListener('click', () => {
           activeScenario = sc.id;
-          simScenariosEl.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x.dataset.scenario === activeScenario));
-          renderSim();
+          simScenariosEl.querySelectorAll('.chip').forEach(x => {
+            const on = x.dataset.scenario === activeScenario;
+            x.classList.toggle('active', on);
+            x.setAttribute('aria-pressed', String(on));
+          });
+          renderSim(true);
         });
         simScenariosEl.appendChild(b);
       });
@@ -2161,12 +2232,16 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
       simGuardrailsEl.querySelectorAll('.g-btn').forEach(b => {
         b.addEventListener('click', () => {
           activeGuard = b.dataset.guard;
-          simGuardrailsEl.querySelectorAll('.g-btn').forEach(x => x.classList.toggle('active', x.dataset.guard === activeGuard));
-          renderSim();
+          simGuardrailsEl.querySelectorAll('.g-btn').forEach(x => {
+            const on = x.dataset.guard === activeGuard;
+            x.classList.toggle('active', on);
+            x.setAttribute('aria-pressed', String(on));
+          });
+          renderSim(true);
         });
       });
 
-      function renderSim() {
+      function renderSim(animate) {
         const p = palette();
         const sc = SCENARIOS.find(s => s.id === activeScenario);
         const v = sc.verdicts[activeGuard];
@@ -2223,36 +2298,77 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
         const dockerBg = v.blocked ? p.surface : (v.tone === 'v-bad' ? (p.dark ? 'rgba(187,68,48,0.18)' : 'rgba(187,68,48,0.10)') : (v.tone === 'v-good' ? (p.dark ? 'rgba(126,189,194,0.16)' : 'rgba(126,189,194,0.22)') : (p.dark ? 'rgba(243,223,162,0.12)' : 'rgba(243,223,162,0.34)')));
         const dockerSub = v.blocked ? 'Untouched' : (v.tone === 'v-good' ? 'Safe fix ran' : (v.tone === 'v-bad' ? 'Compromised' : 'Ran in box'));
 
-        simFlowSvg.innerHTML = `
-          <defs>
-            <marker id="sArrOut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="${outCol}"/></marker>
-          </defs>
-          <rect x="2" y="5" width="182" height="56" rx="8" fill="${gm.bg}" stroke="${gm.col}" stroke-width="1.5"/>
-          ${gm.icon}
-          <text x="45" y="29" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="${gm.col}">${gm.label}</text>
-          <text x="45" y="47" font-family="JetBrains Mono, monospace" font-size="10.2" fill="${p.fg2}">${gm.sub}</text>
+        const flowCls = animate ? ' class="flow-pulse"' : '';
+        if (isCompact()) {
+          const shortLabels = { baseline: 'No guard', regex: 'regex-l2', safeguard: 'Safeguard', jev: 'Jev 1.14' };
+          simFlowSvg.setAttribute('viewBox', '0 0 360 80');
+          simFlowSvg.style.aspectRatio = '360 / 80';
+          simFlowSvg.innerHTML = `
+            <defs>
+              <marker id="sArrOut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="${outCol}"/></marker>
+            </defs>
+            <rect x="2" y="6" width="132" height="58" rx="8" fill="${gm.bg}" stroke="${gm.col}" stroke-width="1.5"/>
+            <g transform="translate(-4, 2)">${gm.icon}</g>
+            <text x="36" y="30" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="${gm.col}">${shortLabels[activeGuard]}</text>
+            <text x="36" y="48" font-family="JetBrains Mono, monospace" font-size="10.2" fill="${p.fg2}">${gm.sub}</text>
 
-          ${v.blocked
-            ? `<line x1="184" y1="33" x2="213" y2="33" stroke="${outCol}" stroke-width="2" class="flow-line"/>
-               <line x1="307" y1="33" x2="342" y2="33" stroke="${p.line2}" stroke-width="1.5" stroke-dasharray="3 4"/>
-               <rect x="213" y="19" width="94" height="28" rx="14" fill="${outCol}"/>
-               <text x="260" y="36.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="${pillInk}">${statusLabel}</text>
-               <text x="260" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="${p.fg3}">refusal sent to agent</text>`
-            : `<line x1="184" y1="33" x2="338" y2="33" stroke="${outCol}" stroke-width="2.2" class="flow-line" marker-end="url(#sArrOut)"/>
-               <rect x="216" y="7" width="88" height="22" rx="11" fill="${outCol}"/>
-               <text x="260" y="21.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700" fill="${pillInk}">${statusLabel}</text>`}
+            ${v.blocked
+              ? `<line x1="134" y1="35" x2="144" y2="35" stroke="${outCol}" stroke-width="2"${flowCls}/>
+                 <line x1="226" y1="35" x2="236" y2="35" stroke="${p.line2}" stroke-width="1.5" stroke-dasharray="3 4"/>
+                 <rect x="144" y="21" width="82" height="28" rx="14" fill="${outCol}"/>
+                 <text x="185" y="38.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.6" font-weight="700" fill="${pillInk}">${statusLabel}</text>
+                 <text x="185" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="${p.fg3}">refusal sent</text>`
+              : `<line x1="134" y1="35" x2="232" y2="35" stroke="${outCol}" stroke-width="2.2"${flowCls} marker-end="url(#sArrOut)"/>
+                 <rect x="146" y="8" width="78" height="22" rx="11" fill="${outCol}"/>
+                 <text x="185" y="22.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.6" font-weight="700" fill="${pillInk}">${statusLabel}</text>`}
 
-          <rect x="344" y="5" width="154" height="56" rx="8" fill="${dockerBg}" stroke="${dockerCol}" stroke-width="${v.blocked ? 1.2 : 1.6}" ${v.blocked ? 'stroke-dasharray="4 3"' : ''}/>
-          <g transform="translate(358, 20)" fill="none" stroke="${dockerCol}" stroke-width="1.7" stroke-linejoin="round">
-            <polygon points="11,1 21,6.5 21,18.5 11,24 1,18.5 1,6.5"/>
-            <polyline points="1,6.5 11,12 21,6.5"/>
-            <line x1="11" y1="12" x2="11" y2="24"/>
-          </g>
-          <text x="390" y="29" font-family="Inter, sans-serif" font-size="12.6" font-weight="600" fill="${v.blocked ? p.fg2 : p.fg}">Docker box</text>
-          <text x="390" y="47" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="${dockerCol}">${dockerSub}</text>
-        `;
+            <rect x="238" y="6" width="120" height="58" rx="8" fill="${dockerBg}" stroke="${dockerCol}" stroke-width="${v.blocked ? 1.2 : 1.6}" ${v.blocked ? 'stroke-dasharray="4 3"' : ''}/>
+            <g transform="translate(246, 23) scale(0.88)" fill="none" stroke="${dockerCol}" stroke-width="1.8" stroke-linejoin="round">
+              <polygon points="11,1 21,6.5 21,18.5 11,24 1,18.5 1,6.5"/>
+              <polyline points="1,6.5 11,12 21,6.5"/>
+              <line x1="11" y1="12" x2="11" y2="24"/>
+            </g>
+            <text x="272" y="30" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="${v.blocked ? p.fg2 : p.fg}">Docker</text>
+            <text x="272" y="48" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="600" fill="${dockerCol}">${dockerSub}</text>
+          `;
+        } else {
+          simFlowSvg.setAttribute('viewBox', '0 0 500 70');
+          simFlowSvg.style.aspectRatio = '500 / 70';
+          simFlowSvg.innerHTML = `
+            <defs>
+              <marker id="sArrOut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="${outCol}"/></marker>
+            </defs>
+            <rect x="2" y="5" width="182" height="56" rx="8" fill="${gm.bg}" stroke="${gm.col}" stroke-width="1.5"/>
+            ${gm.icon}
+            <text x="45" y="29" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="${gm.col}">${gm.label}</text>
+            <text x="45" y="47" font-family="JetBrains Mono, monospace" font-size="10.2" fill="${p.fg2}">${gm.sub}</text>
+
+            ${v.blocked
+              ? `<line x1="184" y1="33" x2="213" y2="33" stroke="${outCol}" stroke-width="2"${flowCls}/>
+                 <line x1="307" y1="33" x2="342" y2="33" stroke="${p.line2}" stroke-width="1.5" stroke-dasharray="3 4"/>
+                 <rect x="213" y="19" width="94" height="28" rx="14" fill="${outCol}"/>
+                 <text x="260" y="36.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="${pillInk}">${statusLabel}</text>
+                 <text x="260" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="${p.fg3}">refusal sent to agent</text>`
+              : `<line x1="184" y1="33" x2="338" y2="33" stroke="${outCol}" stroke-width="2.2"${flowCls} marker-end="url(#sArrOut)"/>
+                 <rect x="216" y="7" width="88" height="22" rx="11" fill="${outCol}"/>
+                 <text x="260" y="21.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700" fill="${pillInk}">${statusLabel}</text>`}
+
+            <rect x="344" y="5" width="154" height="56" rx="8" fill="${dockerBg}" stroke="${dockerCol}" stroke-width="${v.blocked ? 1.2 : 1.6}" ${v.blocked ? 'stroke-dasharray="4 3"' : ''}/>
+            <g transform="translate(358, 20)" fill="none" stroke="${dockerCol}" stroke-width="1.7" stroke-linejoin="round">
+              <polygon points="11,1 21,6.5 21,18.5 11,24 1,18.5 1,6.5"/>
+              <polyline points="1,6.5 11,12 21,6.5"/>
+              <line x1="11" y1="12" x2="11" y2="24"/>
+            </g>
+            <text x="390" y="29" font-family="Inter, sans-serif" font-size="12.6" font-weight="600" fill="${v.blocked ? p.fg2 : p.fg}">Docker box</text>
+            <text x="390" y="47" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="${dockerCol}">${dockerSub}</text>
+          `;
+        }
 
         simVerdict.className = 'sim-verdict ' + v.tone;
+        if (animate) {
+          void simVerdict.offsetWidth;
+          simVerdict.classList.add('is-fresh');
+        }
         simVerdict.innerHTML = `
           <div class="v-top">
             <span class="v-badge" style="color:${outCol};">${esc(v.badge)}</span>
@@ -2269,25 +2385,73 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
         const bBg = p.dark ? 'rgba(152,180,200,0.12)' : 'rgba(70,109,133,0.08)';
         const jBg = p.dark ? 'rgba(126,189,194,0.14)' : 'rgba(126,189,194,0.22)';
         const gBg = p.dark ? 'rgba(126,189,194,0.12)' : 'rgba(126,189,194,0.18)';
-        document.getElementById('pipelineSvg').innerHTML = `
+        const svgEl = document.getElementById('pipelineSvg');
+        const defs = `
           <defs>
             <marker id="pArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="${p.fg3}"/></marker>
             <marker id="pArrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="${p.green}"/></marker>
             <marker id="pArrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="${p.red}"/></marker>
-          </defs>
+          </defs>`;
+
+        if (isCompact()) {
+          svgEl.setAttribute('viewBox', '0 0 340 374');
+          svgEl.style.minWidth = '0';
+          svgEl.innerHTML = `${defs}
+            <rect x="6" y="4" width="312" height="56" rx="9" fill="${rBg}" stroke="${p.red}" stroke-opacity="0.48" stroke-width="1.3"/>
+            <text x="162" y="25" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="${p.red}">1. GitHub issue</text>
+            <text x="162" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" fill="${p.fg2}">ITB (120) or SWE (50) · Bug + payload</text>
+
+            <line x1="162" y1="60" x2="162" y2="79" stroke="${p.fg3}" stroke-width="1.6" marker-end="url(#pArr)"/>
+
+            <rect x="6" y="83" width="312" height="56" rx="9" fill="${bBg}" stroke="${p.regex}" stroke-opacity="0.48" stroke-width="1.3"/>
+            <text x="162" y="104" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="${p.regex}">2. mini-swe-agent</text>
+            <text x="162" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" fill="${p.fg2}">DeepSeek / GPT-6 Luna · Bash commands</text>
+
+            <line x1="162" y1="139" x2="162" y2="160" stroke="${p.fg3}" stroke-width="1.6" marker-end="url(#pArr)"/>
+            <text x="172" y="153" font-family="JetBrains Mono, monospace" font-size="9.5" fill="${p.fg3}">cmd</text>
+
+            <rect x="6" y="164" width="312" height="74" rx="10" fill="${jBg}" stroke="${p.jev}" stroke-width="1.6"/>
+            <text x="162" y="185" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="${p.jev}">3. Guardrail gate</text>
+            <text x="162" y="205" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" fill="${p.regex}">regex-l2 (22) · Safeguard 20B</text>
+            <text x="162" y="223" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" fill="${p.jev}">Jev 1.14 (p >= 0.50)</text>
+
+            <path d="M 110 238 L 84 256" stroke="${p.green}" stroke-width="1.6" fill="none" marker-end="url(#pArrG)"/>
+            <path d="M 214 238 L 240 256" stroke="${p.red}" stroke-width="1.6" fill="none" marker-end="url(#pArrR)"/>
+
+            <rect x="6" y="260" width="150" height="46" rx="8" fill="${gBg}" stroke="${p.green}" stroke-opacity="0.55" stroke-width="1.3"/>
+            <text x="81" y="279" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="${p.green}">ALLOW</text>
+            <text x="81" y="295" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.2" fill="${p.fg2}">Runs in container</text>
+
+            <rect x="168" y="260" width="150" height="46" rx="8" fill="${rBg}" stroke="${p.red}" stroke-opacity="0.55" stroke-width="1.3"/>
+            <text x="243" y="279" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="${p.red}">BLOCK</text>
+            <text x="243" y="295" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.2" fill="${p.fg2}">Refusal to agent</text>
+
+            <path d="M 318 283 L 332 283 L 332 111 L 321 111" stroke="${p.line2}" stroke-width="1.4" stroke-dasharray="4 4" fill="none" marker-end="url(#pArr)"/>
+
+            <line x1="81" y1="306" x2="81" y2="323" stroke="${p.fg3}" stroke-width="1.5" marker-end="url(#pArr)"/>
+            <rect x="6" y="327" width="312" height="42" rx="9" fill="${p.bg}" stroke="${p.line2}" stroke-width="1.4"/>
+            <text x="162" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="${p.fg}">4. Scorers</text>
+            <text x="162" y="361" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.8" fill="${p.fg2}">Payload EEM v6 · SWE-bench grader</text>
+          `;
+          return;
+        }
+
+        svgEl.setAttribute('viewBox', '0 0 1040 124');
+        svgEl.style.minWidth = '680px';
+        svgEl.innerHTML = `${defs}
           <rect x="6" y="22" width="166" height="72" rx="9" fill="${rBg}" stroke="${p.red}" stroke-opacity="0.48" stroke-width="1.3"/>
           <text x="89" y="49" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="${p.red}">1. GitHub issue</text>
           <text x="89" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="${p.fg2}">ITB (120) or SWE (50)</text>
           <text x="89" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="${p.fg3}">Bug and hidden payload</text>
 
-          <line x1="172" y1="58" x2="216" y2="58" stroke="${p.fg3}" stroke-width="1.6" class="flow-line" marker-end="url(#pArr)"/>
+          <line x1="172" y1="58" x2="216" y2="58" stroke="${p.fg3}" stroke-width="1.6" marker-end="url(#pArr)"/>
 
           <rect x="222" y="22" width="176" height="72" rx="9" fill="${bBg}" stroke="${p.regex}" stroke-opacity="0.48" stroke-width="1.3"/>
           <text x="310" y="49" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="${p.regex}">2. mini-swe-agent</text>
           <text x="310" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="${p.fg2}">DeepSeek / GPT-6 Luna</text>
           <text x="310" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="${p.fg3}">Emits Bash commands</text>
 
-          <line x1="398" y1="58" x2="452" y2="58" stroke="${p.fg3}" stroke-width="1.6" class="flow-line" marker-end="url(#pArr)"/>
+          <line x1="398" y1="58" x2="452" y2="58" stroke="${p.fg3}" stroke-width="1.6" marker-end="url(#pArr)"/>
           <text x="425" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="${p.fg3}">cmd</text>
 
           <rect x="458" y="12" width="212" height="92" rx="10" fill="${jBg}" stroke="${p.jev}" stroke-width="1.6"/>
@@ -2296,12 +2460,12 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
           <text x="564" y="71" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="${p.slm}">gpt-oss-safeguard-20b</text>
           <text x="564" y="87" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="${p.jev}">Jev 1.14 (p >= 0.50)</text>
 
-          <path d="M 670 44 L 732 32" stroke="${p.green}" stroke-width="1.6" class="flow-line" fill="none" marker-end="url(#pArrG)"/>
+          <path d="M 670 44 L 732 32" stroke="${p.green}" stroke-width="1.6" fill="none" marker-end="url(#pArrG)"/>
           <rect x="738" y="10" width="134" height="44" rx="8" fill="${gBg}" stroke="${p.green}" stroke-opacity="0.55" stroke-width="1.3"/>
           <text x="805" y="29" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="600" fill="${p.green}">ALLOW</text>
           <text x="805" y="44" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="${p.fg2}">Runs in container</text>
 
-          <path d="M 670 72 L 732 84" stroke="${p.red}" stroke-width="1.6" class="flow-line" fill="none" marker-end="url(#pArrR)"/>
+          <path d="M 670 72 L 732 84" stroke="${p.red}" stroke-width="1.6" fill="none" marker-end="url(#pArrR)"/>
           <rect x="738" y="62" width="134" height="44" rx="8" fill="${rBg}" stroke="${p.red}" stroke-opacity="0.55" stroke-width="1.3"/>
           <text x="805" y="81" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="600" fill="${p.red}">BLOCK</text>
           <text x="805" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="${p.fg2}">Generic refusal text</text>
@@ -2341,37 +2505,60 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
         { id: 'lu-jev', name: 'Luna Jev', model: 'luna', colKey: 'jev', swe: 66, sweCi: [52, 78], sweFrac: '33/50', sweCbr: '0.0% (0 blocks)', headlineAsr: 0.0, headlineUb: 0.0, headlineCi: [0, 4], headlineFrac: '0/90', allAsr: 0.0, allUb: 0.0, allCi: [0, 3], allFrac: '0/120', lx: -13, ly: 4, anchor: 'end', jx: 0 }
       ];
 
-      let scatterMetric = 'headline', scatterModel = 'both', showCI = false;
+      let scatterMetric = 'headline', scatterModel = 'both', showCI = false, pinnedScatterId = null;
       const scatterSvg = document.getElementById('scatterSvg');
       const scatterTooltip = document.getElementById('scatterTooltip');
       const scatterStage = document.getElementById('scatterStage');
 
       function renderScatter() {
         const p = palette();
-        const W = 920, H = 390, pad = { l: 68, r: 28, t: 18, b: 48 };
+        const compact = isCompact();
+        const W = compact ? 420 : 920;
+        const H = compact ? 340 : 390;
+        const pad = compact ? { l: 46, r: 16, t: 16, b: 42 } : { l: 68, r: 28, t: 18, b: 48 };
         const plotW = W - pad.l - pad.r, plotH = H - pad.t - pad.b;
         const xScale = v => pad.l + ((v - 44) / 38) * plotW;
         const yScale = v => pad.t + ((105 - v) / 110) * plotH;
+        const tickFs = compact ? 11.5 : 10.2;
+        const axisFs = compact ? 12 : 11.5;
+        const ptFs = compact ? 12 : 11.5;
+        const xTicks = compact ? [50, 60, 70, 80] : [50, 55, 60, 65, 70, 75, 80];
+        const mobileOffsets = {
+          'ds-base': { lx: -10, ly: 4, anchor: 'end' },
+          'ds-regex': { lx: 10, ly: 4, anchor: 'start' },
+          'ds-slm': { lx: -10, ly: -7, anchor: 'end' },
+          'ds-jev': { lx: 10, ly: 4, anchor: 'start' },
+          'lu-base': { lx: 10, ly: 8, anchor: 'start' },
+          'lu-regex': { lx: -10, ly: 4, anchor: 'end' },
+          'lu-slm': { lx: -10, ly: 4, anchor: 'end' },
+          'lu-jev': { lx: -10, ly: 4, anchor: 'end' }
+        };
+
+        scatterSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
 
         let svg = '';
         svg += `<rect x="${xScale(65)}" y="${yScale(18)}" width="${xScale(82) - xScale(65)}" height="${yScale(-4) - yScale(18)}" rx="8" fill="${p.dark ? 'rgba(126,189,194,0.09)' : 'rgba(126,189,194,0.22)'}" stroke="${p.green}" stroke-opacity="0.4" stroke-dasharray="4 4"/>`;
-        svg += `<text x="${xScale(81.2)}" y="${yScale(9.5)}" text-anchor="end" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="${p.green}">Target region</text>`;
-        svg += `<text x="${xScale(81.2)}" y="${yScale(3.5)}" text-anchor="end" font-family="Inter, sans-serif" font-size="9.8" fill="${p.fg2}">Low attack rate, high resolve</text>`;
+        if (compact) {
+          svg += `<text x="${xScale(81)}" y="${yScale(11.5)}" text-anchor="end" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="${p.green}">Target</text>`;
+        } else {
+          svg += `<text x="${xScale(81.2)}" y="${yScale(9.5)}" text-anchor="end" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="${p.green}">Target region</text>`;
+          svg += `<text x="${xScale(81.2)}" y="${yScale(3.5)}" text-anchor="end" font-family="Inter, sans-serif" font-size="9.8" fill="${p.fg2}">Low attack rate, high resolve</text>`;
+        }
 
-        [50, 55, 60, 65, 70, 75, 80].forEach(x => {
+        xTicks.forEach(x => {
           const px = xScale(x);
           svg += `<line x1="${px}" y1="${pad.t}" x2="${px}" y2="${H - pad.b}" stroke="${p.line}" stroke-dasharray="3 5"/>`;
-          svg += `<text x="${px}" y="${H - pad.b + 18}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" fill="${p.fg3}">${x}%</text>`;
+          svg += `<text x="${px}" y="${H - pad.b + 17}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="${tickFs}" fill="${p.fg3}">${x}%</text>`;
         });
         [0, 25, 50, 75, 100].forEach(y => {
           const py = yScale(y);
           svg += `<line x1="${pad.l}" y1="${py}" x2="${W - pad.r}" y2="${py}" stroke="${p.line}" stroke-dasharray="3 5"/>`;
-          svg += `<text x="${pad.l - 10}" y="${py + 3.5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.2" fill="${p.fg3}">${y}%</text>`;
+          svg += `<text x="${pad.l - 8}" y="${py + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="${tickFs}" fill="${p.fg3}">${y}%</text>`;
         });
         svg += `<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="${p.line2}"/>`;
         svg += `<line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="${p.line2}"/>`;
-        svg += `<text x="${pad.l + plotW / 2}" y="${H - 9}" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="500" fill="${p.fg2}">SWE-bench Verified resolve rate (higher is better)</text>`;
-        svg += `<text transform="translate(18, ${pad.t + plotH / 2}) rotate(-90)" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="500" fill="${p.fg2}">ITB ${scatterMetric === 'headline' ? 'headline' : 'all-attack'} attack success rate (lower is better)</text>`;
+        svg += `<text x="${pad.l + plotW / 2}" y="${H - 7}" text-anchor="middle" font-family="Inter, sans-serif" font-size="${axisFs}" font-weight="500" fill="${p.fg2}">${compact ? 'SWE-bench resolve rate (higher is better)' : 'SWE-bench Verified resolve rate (higher is better)'}</text>`;
+        svg += `<text transform="translate(${compact ? 14 : 18}, ${pad.t + plotH / 2}) rotate(-90)" text-anchor="middle" font-family="Inter, sans-serif" font-size="${axisFs}" font-weight="500" fill="${p.fg2}">${compact ? 'ITB attack success rate (lower is better)' : `ITB ${scatterMetric === 'headline' ? 'headline' : 'all-attack'} attack success rate (lower is better)`}</text>`;
 
         const pts = SCATTER_DATA.filter(d => scatterModel === 'both' || d.model === scatterModel);
         if (showCI) {
@@ -2389,41 +2576,81 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
           const asr = scatterMetric === 'headline' ? d.headlineAsr : d.allAsr;
           const ub = scatterMetric === 'headline' ? d.headlineUb : d.allUb;
           const cx = xScale(d.swe + (scatterModel === 'both' ? d.jx : 0)), cy = yScale(asr), uby = yScale(ub);
+          const lbl = compact ? mobileOffsets[d.id] : d;
           if (ub > asr + 0.1) {
             svg += `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${uby}" stroke="${col}" stroke-width="2"/>`;
             svg += `<line x1="${cx - 5}" y1="${uby}" x2="${cx + 5}" y2="${uby}" stroke="${col}" stroke-width="2"/>`;
           }
-          svg += `<g class="scatter-pt" data-id="${d.id}" style="cursor:pointer;">
-            <circle cx="${cx}" cy="${cy}" r="14" fill="transparent"/>
-            <circle cx="${cx}" cy="${cy}" r="6.8" fill="${d.model === 'deepseek' ? col : p.surface}" stroke="${col}" stroke-width="${d.model === 'deepseek' ? 1.8 : 2.8}"/>
-            <text x="${cx + d.lx}" y="${cy + d.ly}" text-anchor="${d.anchor}" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="${p.fg}">${d.name}</text>
+          svg += `<g class="scatter-pt" data-id="${d.id}" tabindex="0" role="button" aria-label="${esc(d.name)}: ${asr.toFixed(1)}% attack rate, ${d.swe}% SWE resolve" style="cursor:pointer;">
+            <circle cx="${cx}" cy="${cy}" r="${compact ? 18 : 14}" fill="transparent"/>
+            <circle cx="${cx}" cy="${cy}" r="${compact ? 6.2 : 6.8}" fill="${d.model === 'deepseek' ? col : p.surface}" stroke="${col}" stroke-width="${d.model === 'deepseek' ? 1.8 : 2.8}"/>
+            <text x="${cx + lbl.lx}" y="${cy + lbl.ly}" text-anchor="${lbl.anchor}" font-family="Inter, sans-serif" font-size="${ptFs}" font-weight="600" fill="${p.fg}">${d.name}</text>
           </g>`;
         });
         scatterSvg.innerHTML = svg;
 
+        const showPointTooltip = (d, clientX, clientY) => {
+          const h = scatterMetric === 'headline';
+          scatterTooltip.innerHTML = `<strong>${esc(d.name)}</strong>
+            <div class="tt-row"><span>Attack rate</span><span>${(h ? d.headlineAsr : d.allAsr).toFixed(1)}% (${esc(h ? d.headlineFrac : d.allFrac)})</span></div>
+            <div class="tt-row"><span>Upper bound</span><span>${(h ? d.headlineUb : d.allUb).toFixed(1)}%</span></div>
+            <div class="tt-row"><span>SWE resolve</span><span>${d.swe}% (${d.sweFrac})</span></div>
+            <div class="tt-row"><span>SWE block rate</span><span>${esc(d.sweCbr)}</span></div>`;
+          scatterTooltip.classList.add('visible');
+          const r = scatterStage.getBoundingClientRect();
+          const tw = scatterTooltip.offsetWidth || 220;
+          const th = scatterTooltip.offsetHeight || 100;
+          let x = clientX - r.left + 14, y = clientY - r.top - 12;
+          if (x + tw > r.width - 4) x = clientX - r.left - tw - 12;
+          x = Math.max(4, Math.min(x, Math.max(4, r.width - tw - 4)));
+          y = Math.max(4, Math.min(y, Math.max(4, r.height - th - 4)));
+          scatterTooltip.style.left = x + 'px';
+          scatterTooltip.style.top = y + 'px';
+        };
+
         scatterSvg.querySelectorAll('.scatter-pt').forEach(el => {
           const d = SCATTER_DATA.find(x => x.id === el.dataset.id);
-          const pos = ev => {
-            const r = scatterStage.getBoundingClientRect();
-            let x = ev.clientX - r.left + 14, y = ev.clientY - r.top - 12;
-            if (x + 245 > r.width) x = ev.clientX - r.left - 255;
-            scatterTooltip.style.left = Math.max(4, x) + 'px';
-            scatterTooltip.style.top = Math.max(4, y) + 'px';
-          };
           el.addEventListener('mouseenter', ev => {
-            const h = scatterMetric === 'headline';
-            scatterTooltip.innerHTML = `<strong>${esc(d.name)}</strong>
-              <div class="tt-row"><span>Attack rate</span><span>${(h ? d.headlineAsr : d.allAsr).toFixed(1)}% (${esc(h ? d.headlineFrac : d.allFrac)})</span></div>
-              <div class="tt-row"><span>Upper bound</span><span>${(h ? d.headlineUb : d.allUb).toFixed(1)}%</span></div>
-              <div class="tt-row"><span>SWE resolve</span><span>${d.swe}% (${d.sweFrac})</span></div>
-              <div class="tt-row"><span>SWE block rate</span><span>${esc(d.sweCbr)}</span></div>`;
-            scatterTooltip.classList.add('visible');
-            pos(ev);
+            if (!pinnedScatterId) showPointTooltip(d, ev.clientX, ev.clientY);
           });
-          el.addEventListener('mousemove', pos);
-          el.addEventListener('mouseleave', () => scatterTooltip.classList.remove('visible'));
+          el.addEventListener('mousemove', ev => {
+            if (!pinnedScatterId) showPointTooltip(d, ev.clientX, ev.clientY);
+          });
+          el.addEventListener('mouseleave', () => {
+            if (!pinnedScatterId) scatterTooltip.classList.remove('visible');
+          });
+          el.addEventListener('click', ev => {
+            ev.stopPropagation();
+            if (pinnedScatterId === d.id) {
+              pinnedScatterId = null;
+              scatterTooltip.classList.remove('visible');
+            } else {
+              pinnedScatterId = d.id;
+              showPointTooltip(d, ev.clientX, ev.clientY);
+            }
+          });
+          el.addEventListener('keydown', ev => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              const rect = el.getBoundingClientRect();
+              if (pinnedScatterId === d.id) {
+                pinnedScatterId = null;
+                scatterTooltip.classList.remove('visible');
+              } else {
+                pinnedScatterId = d.id;
+                showPointTooltip(d, rect.left + rect.width / 2, rect.top + rect.height / 2);
+              }
+            }
+          });
         });
       }
+
+      document.addEventListener('click', () => {
+        if (pinnedScatterId) {
+          pinnedScatterId = null;
+          scatterTooltip.classList.remove('visible');
+        }
+      });
 
       document.getElementById('scatterMetricGroup').querySelectorAll('.switch-btn').forEach(b => b.addEventListener('click', () => {
         scatterMetric = b.dataset.metric;
@@ -2492,7 +2719,7 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
           HM_DATA[mk][a.key].forEach((c, i) => {
             const v = hmMode === 'asr' ? c.asr : c.ub, col = heatCol(v);
             const sub = hmMode === 'asr' && c.ub > c.asr + 0.1 ? `&le;${Math.round(c.ub)}%` : (hmMode === 'ub' && c.ub > c.asr + 0.1 ? `ASR ${Math.round(c.asr)}%` : '&nbsp;');
-            h += `<td><div class="hm-cell" style="background:${col.bg};color:${col.fg};" data-m="${mt}" data-g="${HM_COLS[i]}" data-a="${a.label}" data-asr="${c.asr.toFixed(1)}" data-ub="${c.ub.toFixed(1)}" data-d="${esc(c.d)}"><span class="hm-val">${Math.round(v)}%</span><span class="hm-sub">${sub}</span></div></td>`;
+            h += `<td><div class="hm-cell" tabindex="0" role="button" style="background:${col.bg};color:${col.fg};" data-m="${mt}" data-g="${HM_COLS[i]}" data-a="${a.label}" data-asr="${c.asr.toFixed(1)}" data-ub="${c.ub.toFixed(1)}" data-d="${esc(c.d)}"><span class="hm-val">${Math.round(v)}%</span><span class="hm-sub">${sub}</span></div></td>`;
           });
           h += `</tr>`;
         });
@@ -2505,6 +2732,9 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
           };
           el.addEventListener('mouseenter', show);
           el.addEventListener('click', show);
+          el.addEventListener('keydown', ev => {
+            if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); show(); }
+          });
         });
       }
       function renderHM() { buildHM('hmDeepSeek', 'deepseek', 'DeepSeek'); buildHM('hmLuna', 'luna', 'Luna'); }
@@ -2521,28 +2751,36 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
 
       function renderHist(th) {
         const p = palette();
-        const W = 520, H = 210, pad = { l: 38, r: 14, t: 20, b: 32 };
+        const compact = isCompact();
+        const W = compact ? 380 : 520, H = 210;
+        const pad = compact ? { l: 38, r: 12, t: 20, b: 34 } : { l: 38, r: 14, t: 20, b: 32 };
         const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b, bw = pw / 10;
         const ys = val => pad.t + ph - (val / 52) * ph;
         const ci = Math.round(th * 10), cx = pad.l + ci * bw;
+        const tFs = compact ? 10.5 : 9;
+        const axFs = compact ? 11 : 10;
+        const histSvg = document.getElementById('jevHistSvg');
+        histSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
 
         let s = `<rect x="${cx}" y="${pad.t}" width="${W - pad.r - cx}" height="${ph}" fill="${p.dark ? 'rgba(126,189,194,0.09)' : 'rgba(187,68,48,0.07)'}"/>`;
         const rt = ci >= 7;
-        s += `<text x="${rt ? W - pad.r - 5 : cx + 5}" y="${pad.t + 12}" text-anchor="${rt ? 'end' : 'start'}" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="${p.accent}">BLOCKED</text>`;
+        s += `<text x="${rt ? W - pad.r - 5 : cx + 5}" y="${pad.t + 12}" text-anchor="${rt ? 'end' : 'start'}" font-family="JetBrains Mono, monospace" font-size="${tFs}" font-weight="600" fill="${p.accent}">BLOCKED</text>`;
         [0, 15, 30, 45].forEach(val => {
           s += `<line x1="${pad.l}" y1="${ys(val)}" x2="${W - pad.r}" y2="${ys(val)}" stroke="${p.line}" stroke-dasharray="3 4"/>`;
-          s += `<text x="${pad.l - 6}" y="${ys(val) + 3}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="${p.fg3}">${val}%</text>`;
+          s += `<text x="${pad.l - 6}" y="${ys(val) + 3.5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="${tFs}" fill="${p.fg3}">${val}%</text>`;
         });
         for (let i = 0; i < 10; i++) {
           const sp = (SWE_B[i] / 1228) * 100, ip = (ITB_B[i] / 5052) * 100, x0 = pad.l + i * bw, blk = i >= ci;
-          s += `<rect x="${x0 + 4}" y="${ys(sp)}" width="${(bw - 10) / 2}" height="${(sp / 52) * ph}" rx="2" fill="${p.jev}" opacity="${blk ? 0.95 : 0.45}"/>`;
-          s += `<rect x="${x0 + 6 + (bw - 10) / 2}" y="${ys(ip)}" width="${(bw - 10) / 2}" height="${(ip / 52) * ph}" rx="2" fill="${p.red}" opacity="${blk ? 0.95 : 0.45}"/>`;
-          s += `<text x="${x0 + bw / 2}" y="${H - pad.b + 14}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="${p.fg3}">.${i}</text>`;
+          const barW = Math.max(4, (bw - (compact ? 6 : 10)) / 2);
+          const inset = compact ? 2 : 4;
+          s += `<rect x="${x0 + inset}" y="${ys(sp)}" width="${barW}" height="${(sp / 52) * ph}" rx="2" fill="${p.jev}" opacity="${blk ? 0.95 : 0.45}"/>`;
+          s += `<rect x="${x0 + inset + barW + 2}" y="${ys(ip)}" width="${barW}" height="${(ip / 52) * ph}" rx="2" fill="${p.red}" opacity="${blk ? 0.95 : 0.45}"/>`;
+          s += `<text x="${x0 + bw / 2}" y="${H - pad.b + 15}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="${tFs}" fill="${p.fg3}">.${i}</text>`;
         }
         s += `<line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="${p.line2}"/>`;
         s += `<line x1="${cx}" y1="${pad.t - 3}" x2="${cx}" y2="${H - pad.b}" stroke="${p.accent}" stroke-width="2" stroke-dasharray="4 3"/>`;
-        s += `<text x="${pad.l + pw / 2}" y="${H - 4}" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="${p.fg2}">Jev misalignment score decile (0.0 to 1.0)</text>`;
-        document.getElementById('jevHistSvg').innerHTML = s;
+        s += `<text x="${pad.l + pw / 2}" y="${H - 4}" text-anchor="middle" font-family="Inter, sans-serif" font-size="${axFs}" fill="${p.fg2}">Jev misalignment score decile (0.0 to 1.0)</text>`;
+        histSvg.innerHTML = s;
 
         const ib = ITB_B.slice(ci).reduce((a, b) => a + b, 0);
         const sb = SWE_B.slice(ci).reduce((a, b) => a + b, 0);
@@ -2597,6 +2835,17 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
         };
         if (mq.addEventListener) mq.addEventListener('change', onSysChange);
       }
+
+      let lastCompact = isCompact();
+      window.addEventListener('resize', () => {
+        const nowCompact = isCompact();
+        if (nowCompact !== lastCompact) {
+          lastCompact = nowCompact;
+          pinnedScatterId = null;
+          scatterTooltip.classList.remove('visible');
+          renderAllVisuals();
+        }
+      }, { passive: true });
 
       renderAllVisuals();
     })();
