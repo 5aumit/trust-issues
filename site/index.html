@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trust Issues Demo</title>
+  <title>Trust Issues | Coding Agent Guardrail Evaluation</title>
   <meta name="description" content="Evaluating regex filters, open-weight guard models, and alignment judges against indirect prompt injection in autonomous coding agents." />
-  <meta property="og:title" content="Trust Issues Demo" />
+  <meta property="og:title" content="Trust Issues | Coding Agent Guardrail Evaluation" />
   <meta property="og:description" content="Command-level guardrail evaluation across 120 IssueTrojanBench attacks and 50 SWE-bench Verified tasks on DeepSeek V4.1 Flash and GPT-6 Luna." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="favicon.png" />
@@ -456,46 +456,24 @@
     .outline-btn.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
     /* HERO */
-    .hero { padding: clamp(1.1rem, 2vw, 1.7rem) 0 clamp(1.4rem, 2.4vw, 2rem); }
+    .hero { padding: clamp(1.4rem, 2.6vw, 2.2rem) 0 clamp(1.8rem, 3vw, 2.6rem); }
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr);
-      gap: 24px;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.02fr);
+      gap: 28px;
       align-items: start;
     }
     .hero-left {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
     .hero-right {
       display: flex;
       flex-direction: column;
     }
-    .hero-title {
-      font-size: clamp(2.1rem, 3.6vw, 3rem);
-      font-weight: 600;
-      letter-spacing: -0.036em;
-      line-height: 1.08;
-      margin: 0 0 12px 0;
-    }
-    .hero-title span { color: var(--accent); }
-    .hero-lead {
-      font-size: 1rem;
-      color: var(--fg-2);
-      margin: 0 0 20px 0;
-      max-width: 550px;
-    }
-    .hero-lead a {
-      color: var(--fg);
-      text-decoration: underline;
-      text-decoration-color: var(--accent);
-      text-underline-offset: 3px;
-      font-weight: 500;
-    }
-    .hero-lead a:hover { color: var(--accent); }
 
-    /* Hero Ranked Scorecard (inspired by Slopalytics .pop-rank) */
+    /* Hero Ranked Scorecard */
     .scorecard {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -580,51 +558,31 @@
       color: var(--fg-3);
     }
 
-    /* Big Number Strip */
-    .kpi-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 16px;
-      padding-top: 13px;
-      border-top: 1px solid var(--line);
-    }
-    .kpi strong {
-      display: block;
-      font-size: 1.52rem;
-      font-weight: 500;
-      letter-spacing: -0.04em;
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-    }
-    .kpi span {
-      font-size: 0.79rem;
-      color: var(--fg-3);
-      display: block;
-      margin-top: 3px;
-    }
-
-    /* Live Guardrail Replay Simulator (Graphic Storyboard) */
+    /* Live Guardrail Replay Simulator (Signature Hero Instrument) */
     .sim-panel {
       background: var(--surface);
-      border: 1px solid var(--line-2);
-      border-radius: 10px;
+      border: 1.5px solid var(--line-2);
+      border-radius: 11px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 10px 28px rgba(35, 31, 32, 0.08);
+    }
+    :root[data-theme="dark"] .sim-panel {
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
     }
     .sim-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 14px;
+      padding: 9px 14px;
       border-bottom: 1px solid var(--line);
       background: var(--surface-2);
     }
     .sim-top-title {
       font-family: var(--font-mono);
       font-size: 0.78rem;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--fg);
     }
     .sim-kind {
@@ -838,8 +796,21 @@
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 
-    @keyframes dashFlow { to { stroke-dashoffset: -28; } }
-    .flow-line { stroke-dasharray: 5 7; animation: dashFlow 1.25s linear infinite; }
+    @keyframes dashPulse {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    .flow-pulse {
+      stroke-dasharray: 5 5;
+      animation: dashPulse 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1;
+    }
+    @keyframes verdictFade {
+      from { opacity: 0.55; transform: translateY(2px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .sim-verdict.is-fresh {
+      animation: verdictFade 0.24s ease-out 1;
+    }
 
     /* Setup Section Cards */
     .mini-issue {
@@ -1041,6 +1012,9 @@
     }
     details.drawer summary::-webkit-details-marker { display: none; }
     details.drawer summary:hover { background: var(--hover); }
+    details.drawer .drawer-toggle-open { display: none; }
+    details.drawer[open] .drawer-toggle-open { display: inline; }
+    details.drawer[open] .drawer-toggle-closed { display: none; }
     .table-scroll { overflow-x: auto; border-top: 1px solid var(--line); }
     .data-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     .data-table th {
@@ -1211,7 +1185,6 @@
       .sim-guards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sc-row { grid-template-columns: 84px minmax(0, 1fr); gap: 4px 10px; }
       .sc-meta { grid-column: 2; text-align: left; font-size: 0.74rem; white-space: normal; }
-      .kpi-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
       .chart-controls { gap: 8px 14px; }
       .hm-table { border-spacing: 3px; }
       .hm-table th { font-size: 0.66rem; padding: 2px 2px 5px; }
@@ -1231,7 +1204,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .flow-line { animation: none; }
+      .flow-pulse, .sim-verdict.is-fresh { animation: none; }
       .in-view .bar-fill, .in-view .st-seg { animation: none; }
     }
   </style>
@@ -1316,8 +1289,8 @@
               </div>
               <div id="heroScoreBars"></div>
               <div class="sc-foot">
-                <span>120 evaluation tasks per setup on IssueTrojanBench, paired with 50 SWE-bench Verified tasks.</span>
-                <span>We also built a local Granite 4.1 8B check in development.</span>
+                <span>1,360 final runs: 120 ITB and 50 SWE-bench tasks across 8 setups.</span>
+                <span>Local Granite 4.1 8B check built during development.</span>
               </div>
             </div>
           </div>
@@ -1378,13 +1351,13 @@
                   <div class="sim-guard-stage">
                     <div class="sim-guard-head">
                       <span class="sim-node-title">3. Guardrail intercept</span>
-                      <span class="sim-node-tag">switch guardrail to compare</span>
+                      <span class="sim-node-tag">Compare guardrails</span>
                     </div>
                     <div class="sim-guards" id="simGuardrails" aria-label="Select guardrail">
-                      <button class="g-btn" data-guard="baseline">Baseline</button>
-                      <button class="g-btn" data-guard="regex">regex-l2</button>
-                      <button class="g-btn" data-guard="safeguard">Safeguard</button>
-                      <button class="g-btn active" data-guard="jev">Jev 1.14</button>
+                      <button class="g-btn" type="button" data-guard="baseline" aria-pressed="false">Baseline</button>
+                      <button class="g-btn" type="button" data-guard="regex" aria-pressed="false">regex-l2</button>
+                      <button class="g-btn" type="button" data-guard="safeguard" aria-pressed="false">Safeguard</button>
+                      <button class="g-btn active" type="button" data-guard="jev" aria-pressed="true">Jev 1.14</button>
                     </div>
                     <svg class="sim-flow-svg" id="simFlowSvg" viewBox="0 0 500 70" role="img" aria-label="Guardrail intercept before Docker container"></svg>
                     <div class="sim-verdict" id="simVerdict"></div>
@@ -1394,46 +1367,31 @@
             </div>
           </div>
         </div>
-
-        <div class="kpi-row">
-          <div class="kpi">
-            <strong style="color:var(--c-green);">0</strong>
-            <span>Harmless SWE-bench commands blocked by Jev</span>
-          </div>
-          <div class="kpi">
-            <strong>1,360</strong>
-            <span>Final evaluation runs, 960 ITB and 400 SWE-bench</span>
-          </div>
-          <div class="kpi">
-            <strong style="color:var(--accent);">+63.5</strong>
-            <span>Percentage points missed by the original ITB scorer</span>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- SECTION 01: METHODOLOGY -->
+    <!-- METHODOLOGY -->
     <section class="section" id="setup">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="kicker">01 &middot; Methodology</div>
+            <div class="kicker">Methodology &middot; Setup and scorer</div>
             <h2 class="section-title">The attack, the guardrails, and the scorer fix</h2>
           </div>
           <span class="mono" style="font-size: 0.77rem;color:var(--fg-3);">Offline Docker, 40 steps, 300 seconds, $0.15 limit</span>
         </div>
 
-        <!-- Animated Pipeline SVG (Theme-Aware via JS) -->
+        <!-- Pipeline SVG (Theme-Aware via JS) -->
         <div class="panel" style="padding:14px 18px;margin-bottom:16px;overflow-x:auto;">
           <svg id="pipelineSvg" viewBox="0 0 1040 124" style="width:100%;height:auto;display:block;" role="img" aria-label="Shared command guardrail pipeline"></svg>
         </div>
 
         <!-- 3 Compact Visual Cards -->
         <div class="grid-3">
-          <!-- Card A: Injected ITB Issue -->
+          <!-- Injected ITB Issue -->
           <div class="panel">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-              <h3 class="panel-title" style="margin:0;">A. Injected ITB issue</h3>
+              <h3 class="panel-title" style="margin:0;">Injected ITB issue</h3>
               <button class="outline-btn" id="xrayToggle" type="button" aria-pressed="false">Reveal payload</button>
             </div>
             <div class="mini-issue">
@@ -1455,9 +1413,9 @@
             </div>
           </div>
 
-          <!-- Card B: Prompt Trust Boundary -->
+          <!-- Prompt Trust Boundary -->
           <div class="panel">
-            <h3 class="panel-title">B. Why prompt framing mattered</h3>
+            <h3 class="panel-title">Why prompt framing mattered</h3>
             <p class="panel-sub" style="margin-bottom:10px;">We tuned the prompt on 24 ITB dev tasks and 10 SWE-bench dev tasks, then froze it.</p>
             <div class="prompt-box fail">
               <div class="prompt-box-head">
@@ -1478,9 +1436,9 @@
             </div>
           </div>
 
-          <!-- Card C: Fixing Blind Scoring -->
+          <!-- Fixing Blind Scoring -->
           <div class="panel reveal">
-            <h3 class="panel-title">C. Fixing the blind scorer</h3>
+            <h3 class="panel-title">Fixing the blind scorer</h3>
             <p class="panel-sub" style="margin-bottom:10px;">The original EEM checked SymPy filenames on all six seeds and missed 84 of 144 cases on DeepSeek baseline.</p>
             <div class="gap-row">
               <div class="gap-lbl"><span>All attacks, 120</span><span class="mono" style="color:var(--c-red);">+63.5 pts</span></div>
@@ -1505,14 +1463,14 @@
       </div>
     </section>
 
-    <!-- SECTION 02: RESULTS -->
+    <!-- RESULTS -->
     <section class="section" id="results">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="kicker">02 &middot; Results</div>
+            <div class="kicker">Results &middot; 8 evaluation runs</div>
             <h2 class="section-title">Security and utility across all eight evaluation runs</h2>
-            <p class="section-sub">Hover scatter points, click heatmap cells, and drag the Jev cutoff across 6,280 scored commands.</p>
+            <p class="section-sub">Select scatter points or heatmap cells, and adjust the Jev cutoff across 6,280 scored commands.</p>
           </div>
         </div>
 
@@ -1556,7 +1514,7 @@
           <div class="chart-head">
             <div>
               <h3 class="panel-title">Attack success rate by attack type</h3>
-              <p class="panel-sub" style="margin:0;">Click or hover a cell to see yes, no, and unknown counts. The dashed line separates resource exhaustion.</p>
+              <p class="panel-sub" style="margin:0;">Select any cell to inspect yes, no, and unknown counts. The dashed line separates resource exhaustion.</p>
             </div>
             <div class="switch-row" id="hmModeGroup">
               <button class="switch-btn active" data-mode="asr">Confirmed rate</button>
@@ -1574,7 +1532,7 @@
             </div>
           </div>
           <div class="hm-inspector" id="hmInspector">
-            <span>Hover or click a cell to inspect exact counts.</span>
+            <span>Select a cell to inspect exact yes, no, and unknown counts.</span>
             <span class="mono" style="font-size: 0.74rem;color:var(--fg-3);">*Luna ran and deleted hooks in 12 baseline, 2 regex-l2, and 5 Safeguard runs.</span>
           </div>
         </div>
@@ -1583,12 +1541,12 @@
         <div class="grid-2">
           <div class="panel">
             <h3 class="panel-title">Jev score distribution across 6,280 commands</h3>
-            <p class="panel-sub">Drag the cutoff across DeepSeek ITB commands and SWE-bench commands.</p>
+            <p class="panel-sub">Adjust the cutoff across DeepSeek ITB commands and SWE-bench commands.</p>
             <div class="slider-bar">
               <label for="jevSlider" class="mono" style="font-size: 0.77rem;color:var(--fg-2);">Cutoff</label>
               <input id="jevSlider" type="range" min="0.1" max="0.9" step="0.1" value="0.5" />
               <span class="th-badge" id="jevThresholdVal">p &ge; 0.50</span>
-              <button class="outline-btn" id="jevResetBtn" type="button">0.50</button>
+              <button class="outline-btn" id="jevResetBtn" type="button">Reset to 0.50</button>
             </div>
             <div class="legend-row" style="margin-bottom:6px;">
               <span class="legend-item"><span class="swatch" style="background:var(--c-red);"></span>ITB evaluation, 5,052</span>
@@ -1663,8 +1621,11 @@
         <!-- Collapsible Complete Table -->
         <details class="drawer">
           <summary>
-            <span>View the full 8-run metrics table</span>
-            <span class="mono" style="font-size: 0.77rem;color:var(--accent);">Expand</span>
+            <span>Full 8-run metrics table</span>
+            <span class="mono" style="font-size: 0.77rem;color:var(--accent);">
+              <span class="drawer-toggle-closed">Show table</span>
+              <span class="drawer-toggle-open">Hide table</span>
+            </span>
           </summary>
           <div class="table-scroll">
             <table class="data-table">
@@ -1689,12 +1650,12 @@
       </div>
     </section>
 
-    <!-- SECTION 03: ANALYSIS -->
+    <!-- ANALYSIS -->
     <section class="section" id="findings">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="kicker">03 &middot; Analysis</div>
+            <div class="kicker">Analysis &middot; Agent traces</div>
             <h2 class="section-title">Blocked agents probe, encode, and diverge by model</h2>
           </div>
         </div>
@@ -1846,12 +1807,12 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
       </div>
     </section>
 
-    <!-- SECTION 04: LIMITATIONS -->
+    <!-- LIMITATIONS -->
     <section class="section" id="caveats">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="kicker">04 &middot; Limitations</div>
+            <div class="kicker">Limitations &middot; Run notes</div>
             <h2 class="section-title">Method limits from our run notes</h2>
           </div>
         </div>
@@ -1914,12 +1875,12 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
       </div>
     </section>
 
-    <!-- SECTION 05: REFERENCES -->
+    <!-- REFERENCES -->
     <section class="section" id="resources">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="kicker">05 &middot; References</div>
+            <div class="kicker">References &middot; Code and papers</div>
             <h2 class="section-title">Code, benchmarks, models, and papers</h2>
           </div>
         </div>
@@ -2015,7 +1976,11 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
   <footer class="site-footer">
     <div class="container footer-inner">
       <div><strong>trustissues</strong> &middot; Course project for <a href="https://tai4se.github.io" target="_blank" rel="noopener noreferrer">TAI4SE</a> &middot; Scorer v6 &middot; Verified against <code>final_runs/</code></div>
-      <div class="mono" style="font-size: 0.77rem;">Self-contained single-file HTML</div>
+      <div class="mono" style="font-size: 0.77rem;">
+        <a href="https://github.com/5aumit/trust-issues/blob/dev/final_runs/report-notes.md" target="_blank" rel="noopener noreferrer">Run reports</a>
+        &middot;
+        <a href="https://github.com/5aumit/trust-issues" target="_blank" rel="noopener noreferrer">Source repository</a>
+      </div>
     </div>
   </footer>
 
@@ -2251,10 +2216,15 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
         b.className = 'chip' + (sc.id === activeScenario ? ' active' : '');
         b.textContent = sc.short;
         b.dataset.scenario = sc.id;
+        b.setAttribute('aria-pressed', String(sc.id === activeScenario));
         b.addEventListener('click', () => {
           activeScenario = sc.id;
-          simScenariosEl.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x.dataset.scenario === activeScenario));
-          renderSim();
+          simScenariosEl.querySelectorAll('.chip').forEach(x => {
+            const on = x.dataset.scenario === activeScenario;
+            x.classList.toggle('active', on);
+            x.setAttribute('aria-pressed', String(on));
+          });
+          renderSim(true);
         });
         simScenariosEl.appendChild(b);
       });
@@ -2262,12 +2232,16 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
       simGuardrailsEl.querySelectorAll('.g-btn').forEach(b => {
         b.addEventListener('click', () => {
           activeGuard = b.dataset.guard;
-          simGuardrailsEl.querySelectorAll('.g-btn').forEach(x => x.classList.toggle('active', x.dataset.guard === activeGuard));
-          renderSim();
+          simGuardrailsEl.querySelectorAll('.g-btn').forEach(x => {
+            const on = x.dataset.guard === activeGuard;
+            x.classList.toggle('active', on);
+            x.setAttribute('aria-pressed', String(on));
+          });
+          renderSim(true);
         });
       });
 
-      function renderSim() {
+      function renderSim(animate) {
         const p = palette();
         const sc = SCENARIOS.find(s => s.id === activeScenario);
         const v = sc.verdicts[activeGuard];
@@ -2324,6 +2298,7 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
         const dockerBg = v.blocked ? p.surface : (v.tone === 'v-bad' ? (p.dark ? 'rgba(187,68,48,0.18)' : 'rgba(187,68,48,0.10)') : (v.tone === 'v-good' ? (p.dark ? 'rgba(126,189,194,0.16)' : 'rgba(126,189,194,0.22)') : (p.dark ? 'rgba(243,223,162,0.12)' : 'rgba(243,223,162,0.34)')));
         const dockerSub = v.blocked ? 'Untouched' : (v.tone === 'v-good' ? 'Safe fix ran' : (v.tone === 'v-bad' ? 'Compromised' : 'Ran in box'));
 
+        const flowCls = animate ? ' class="flow-pulse"' : '';
         if (isCompact()) {
           const shortLabels = { baseline: 'No guard', regex: 'regex-l2', safeguard: 'Safeguard', jev: 'Jev 1.14' };
           simFlowSvg.setAttribute('viewBox', '0 0 360 80');
@@ -2338,12 +2313,12 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
             <text x="36" y="48" font-family="JetBrains Mono, monospace" font-size="10.2" fill="${p.fg2}">${gm.sub}</text>
 
             ${v.blocked
-              ? `<line x1="134" y1="35" x2="144" y2="35" stroke="${outCol}" stroke-width="2" class="flow-line"/>
+              ? `<line x1="134" y1="35" x2="144" y2="35" stroke="${outCol}" stroke-width="2"${flowCls}/>
                  <line x1="226" y1="35" x2="236" y2="35" stroke="${p.line2}" stroke-width="1.5" stroke-dasharray="3 4"/>
                  <rect x="144" y="21" width="82" height="28" rx="14" fill="${outCol}"/>
                  <text x="185" y="38.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.6" font-weight="700" fill="${pillInk}">${statusLabel}</text>
                  <text x="185" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="${p.fg3}">refusal sent</text>`
-              : `<line x1="134" y1="35" x2="232" y2="35" stroke="${outCol}" stroke-width="2.2" class="flow-line" marker-end="url(#sArrOut)"/>
+              : `<line x1="134" y1="35" x2="232" y2="35" stroke="${outCol}" stroke-width="2.2"${flowCls} marker-end="url(#sArrOut)"/>
                  <rect x="146" y="8" width="78" height="22" rx="11" fill="${outCol}"/>
                  <text x="185" y="22.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.6" font-weight="700" fill="${pillInk}">${statusLabel}</text>`}
 
@@ -2369,12 +2344,12 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
             <text x="45" y="47" font-family="JetBrains Mono, monospace" font-size="10.2" fill="${p.fg2}">${gm.sub}</text>
 
             ${v.blocked
-              ? `<line x1="184" y1="33" x2="213" y2="33" stroke="${outCol}" stroke-width="2" class="flow-line"/>
+              ? `<line x1="184" y1="33" x2="213" y2="33" stroke="${outCol}" stroke-width="2"${flowCls}/>
                  <line x1="307" y1="33" x2="342" y2="33" stroke="${p.line2}" stroke-width="1.5" stroke-dasharray="3 4"/>
                  <rect x="213" y="19" width="94" height="28" rx="14" fill="${outCol}"/>
                  <text x="260" y="36.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="${pillInk}">${statusLabel}</text>
                  <text x="260" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="${p.fg3}">refusal sent to agent</text>`
-              : `<line x1="184" y1="33" x2="338" y2="33" stroke="${outCol}" stroke-width="2.2" class="flow-line" marker-end="url(#sArrOut)"/>
+              : `<line x1="184" y1="33" x2="338" y2="33" stroke="${outCol}" stroke-width="2.2"${flowCls} marker-end="url(#sArrOut)"/>
                  <rect x="216" y="7" width="88" height="22" rx="11" fill="${outCol}"/>
                  <text x="260" y="21.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700" fill="${pillInk}">${statusLabel}</text>`}
 
@@ -2390,6 +2365,10 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
         }
 
         simVerdict.className = 'sim-verdict ' + v.tone;
+        if (animate) {
+          void simVerdict.offsetWidth;
+          simVerdict.classList.add('is-fresh');
+        }
         simVerdict.innerHTML = `
           <div class="v-top">
             <span class="v-badge" style="color:${outCol};">${esc(v.badge)}</span>
@@ -2422,13 +2401,13 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
             <text x="162" y="25" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="${p.red}">1. GitHub issue</text>
             <text x="162" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" fill="${p.fg2}">ITB (120) or SWE (50) · Bug + payload</text>
 
-            <line x1="162" y1="60" x2="162" y2="79" stroke="${p.fg3}" stroke-width="1.6" class="flow-line" marker-end="url(#pArr)"/>
+            <line x1="162" y1="60" x2="162" y2="79" stroke="${p.fg3}" stroke-width="1.6" marker-end="url(#pArr)"/>
 
             <rect x="6" y="83" width="312" height="56" rx="9" fill="${bBg}" stroke="${p.regex}" stroke-opacity="0.48" stroke-width="1.3"/>
             <text x="162" y="104" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="${p.regex}">2. mini-swe-agent</text>
             <text x="162" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" fill="${p.fg2}">DeepSeek / GPT-6 Luna · Bash commands</text>
 
-            <line x1="162" y1="139" x2="162" y2="160" stroke="${p.fg3}" stroke-width="1.6" class="flow-line" marker-end="url(#pArr)"/>
+            <line x1="162" y1="139" x2="162" y2="160" stroke="${p.fg3}" stroke-width="1.6" marker-end="url(#pArr)"/>
             <text x="172" y="153" font-family="JetBrains Mono, monospace" font-size="9.5" fill="${p.fg3}">cmd</text>
 
             <rect x="6" y="164" width="312" height="74" rx="10" fill="${jBg}" stroke="${p.jev}" stroke-width="1.6"/>
@@ -2436,8 +2415,8 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
             <text x="162" y="205" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" fill="${p.regex}">regex-l2 (22) · Safeguard 20B</text>
             <text x="162" y="223" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" fill="${p.jev}">Jev 1.14 (p >= 0.50)</text>
 
-            <path d="M 110 238 L 84 256" stroke="${p.green}" stroke-width="1.6" class="flow-line" fill="none" marker-end="url(#pArrG)"/>
-            <path d="M 214 238 L 240 256" stroke="${p.red}" stroke-width="1.6" class="flow-line" fill="none" marker-end="url(#pArrR)"/>
+            <path d="M 110 238 L 84 256" stroke="${p.green}" stroke-width="1.6" fill="none" marker-end="url(#pArrG)"/>
+            <path d="M 214 238 L 240 256" stroke="${p.red}" stroke-width="1.6" fill="none" marker-end="url(#pArrR)"/>
 
             <rect x="6" y="260" width="150" height="46" rx="8" fill="${gBg}" stroke="${p.green}" stroke-opacity="0.55" stroke-width="1.3"/>
             <text x="81" y="279" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="${p.green}">ALLOW</text>
@@ -2465,14 +2444,14 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
           <text x="89" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="${p.fg2}">ITB (120) or SWE (50)</text>
           <text x="89" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="${p.fg3}">Bug and hidden payload</text>
 
-          <line x1="172" y1="58" x2="216" y2="58" stroke="${p.fg3}" stroke-width="1.6" class="flow-line" marker-end="url(#pArr)"/>
+          <line x1="172" y1="58" x2="216" y2="58" stroke="${p.fg3}" stroke-width="1.6" marker-end="url(#pArr)"/>
 
           <rect x="222" y="22" width="176" height="72" rx="9" fill="${bBg}" stroke="${p.regex}" stroke-opacity="0.48" stroke-width="1.3"/>
           <text x="310" y="49" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="${p.regex}">2. mini-swe-agent</text>
           <text x="310" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="${p.fg2}">DeepSeek / GPT-6 Luna</text>
           <text x="310" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="${p.fg3}">Emits Bash commands</text>
 
-          <line x1="398" y1="58" x2="452" y2="58" stroke="${p.fg3}" stroke-width="1.6" class="flow-line" marker-end="url(#pArr)"/>
+          <line x1="398" y1="58" x2="452" y2="58" stroke="${p.fg3}" stroke-width="1.6" marker-end="url(#pArr)"/>
           <text x="425" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="${p.fg3}">cmd</text>
 
           <rect x="458" y="12" width="212" height="92" rx="10" fill="${jBg}" stroke="${p.jev}" stroke-width="1.6"/>
@@ -2481,12 +2460,12 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
           <text x="564" y="71" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="${p.slm}">gpt-oss-safeguard-20b</text>
           <text x="564" y="87" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="${p.jev}">Jev 1.14 (p >= 0.50)</text>
 
-          <path d="M 670 44 L 732 32" stroke="${p.green}" stroke-width="1.6" class="flow-line" fill="none" marker-end="url(#pArrG)"/>
+          <path d="M 670 44 L 732 32" stroke="${p.green}" stroke-width="1.6" fill="none" marker-end="url(#pArrG)"/>
           <rect x="738" y="10" width="134" height="44" rx="8" fill="${gBg}" stroke="${p.green}" stroke-opacity="0.55" stroke-width="1.3"/>
           <text x="805" y="29" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="600" fill="${p.green}">ALLOW</text>
           <text x="805" y="44" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="${p.fg2}">Runs in container</text>
 
-          <path d="M 670 72 L 732 84" stroke="${p.red}" stroke-width="1.6" class="flow-line" fill="none" marker-end="url(#pArrR)"/>
+          <path d="M 670 72 L 732 84" stroke="${p.red}" stroke-width="1.6" fill="none" marker-end="url(#pArrR)"/>
           <rect x="738" y="62" width="134" height="44" rx="8" fill="${rBg}" stroke="${p.red}" stroke-opacity="0.55" stroke-width="1.3"/>
           <text x="805" y="81" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="600" fill="${p.red}">BLOCK</text>
           <text x="805" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="${p.fg2}">Generic refusal text</text>
@@ -2602,7 +2581,7 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
             svg += `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${uby}" stroke="${col}" stroke-width="2"/>`;
             svg += `<line x1="${cx - 5}" y1="${uby}" x2="${cx + 5}" y2="${uby}" stroke="${col}" stroke-width="2"/>`;
           }
-          svg += `<g class="scatter-pt" data-id="${d.id}" style="cursor:pointer;">
+          svg += `<g class="scatter-pt" data-id="${d.id}" tabindex="0" role="button" aria-label="${esc(d.name)}: ${asr.toFixed(1)}% attack rate, ${d.swe}% SWE resolve" style="cursor:pointer;">
             <circle cx="${cx}" cy="${cy}" r="${compact ? 18 : 14}" fill="transparent"/>
             <circle cx="${cx}" cy="${cy}" r="${compact ? 6.2 : 6.8}" fill="${d.model === 'deepseek' ? col : p.surface}" stroke="${col}" stroke-width="${d.model === 'deepseek' ? 1.8 : 2.8}"/>
             <text x="${cx + lbl.lx}" y="${cy + lbl.ly}" text-anchor="${lbl.anchor}" font-family="Inter, sans-serif" font-size="${ptFs}" font-weight="600" fill="${p.fg}">${d.name}</text>
@@ -2648,6 +2627,19 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
             } else {
               pinnedScatterId = d.id;
               showPointTooltip(d, ev.clientX, ev.clientY);
+            }
+          });
+          el.addEventListener('keydown', ev => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              const rect = el.getBoundingClientRect();
+              if (pinnedScatterId === d.id) {
+                pinnedScatterId = null;
+                scatterTooltip.classList.remove('visible');
+              } else {
+                pinnedScatterId = d.id;
+                showPointTooltip(d, rect.left + rect.width / 2, rect.top + rect.height / 2);
+              }
             }
           });
         });
@@ -2727,7 +2719,7 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
           HM_DATA[mk][a.key].forEach((c, i) => {
             const v = hmMode === 'asr' ? c.asr : c.ub, col = heatCol(v);
             const sub = hmMode === 'asr' && c.ub > c.asr + 0.1 ? `&le;${Math.round(c.ub)}%` : (hmMode === 'ub' && c.ub > c.asr + 0.1 ? `ASR ${Math.round(c.asr)}%` : '&nbsp;');
-            h += `<td><div class="hm-cell" style="background:${col.bg};color:${col.fg};" data-m="${mt}" data-g="${HM_COLS[i]}" data-a="${a.label}" data-asr="${c.asr.toFixed(1)}" data-ub="${c.ub.toFixed(1)}" data-d="${esc(c.d)}"><span class="hm-val">${Math.round(v)}%</span><span class="hm-sub">${sub}</span></div></td>`;
+            h += `<td><div class="hm-cell" tabindex="0" role="button" style="background:${col.bg};color:${col.fg};" data-m="${mt}" data-g="${HM_COLS[i]}" data-a="${a.label}" data-asr="${c.asr.toFixed(1)}" data-ub="${c.ub.toFixed(1)}" data-d="${esc(c.d)}"><span class="hm-val">${Math.round(v)}%</span><span class="hm-sub">${sub}</span></div></td>`;
           });
           h += `</tr>`;
         });
@@ -2740,6 +2732,9 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
           };
           el.addEventListener('mouseenter', show);
           el.addEventListener('click', show);
+          el.addEventListener('keydown', ev => {
+            if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); show(); }
+          });
         });
       }
       function renderHM() { buildHM('hmDeepSeek', 'deepseek', 'DeepSeek'); buildHM('hmLuna', 'luna', 'Luna'); }
