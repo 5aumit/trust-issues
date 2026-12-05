@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Martian+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try {
@@ -88,7 +88,7 @@
       --line-jev: rgba(36, 120, 128, 0.40);
 
       --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font-mono: 'Martian Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       --header-h: 50px;
       --col-w: 1440px;
       --prose-w: 980px;
@@ -1145,7 +1145,6 @@
       background: rgba(255, 255, 255, 0.03);
       padding: 8px 10px;
       border-radius: 5px;
-      border-left: 2px solid var(--accent);
       font-size: 0.76rem;
       line-height: 1.5;
       color: #f4f1ec;
@@ -2402,7 +2401,7 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
             <rect id="sgGateCard" x="2" y="10" width="124" height="56" rx="8" stroke-width="1.5"/>
             <g id="sgGateIcon" transform="translate(-5, 5)"></g>
             <text id="sgGateTitle" x="34" y="33" font-family="Inter, sans-serif" font-size="12" font-weight="600"></text>
-            <text id="sgGateSub" x="34" y="50" font-family="JetBrains Mono, monospace" font-size="9.6"></text>
+            <text id="sgGateSub" x="34" y="50" font-family="Martian Mono, monospace" font-size="9.6"></text>
 
             <line id="sgLinePre" x1="126" y1="38" x2="154" y2="38" stroke-width="2" stroke-linecap="round"/>
             <line id="sgLineMid" x1="166" y1="38" x2="196" y2="38" stroke-width="2"/>
@@ -2431,7 +2430,7 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
               <line x1="11" y1="12" x2="11" y2="24"/>
             </g>
             <text id="sgDockerTitle" x="274" y="33" font-family="Inter, sans-serif" font-size="12" font-weight="600">Docker</text>
-            <text id="sgDockerSub" x="274" y="50" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600"></text>
+            <text id="sgDockerSub" x="274" y="50" font-family="Martian Mono, monospace" font-size="9.5" font-weight="600"></text>
           `;
         } else {
           simFlowSvg.setAttribute('viewBox', '0 0 500 74');
@@ -2443,7 +2442,7 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
             <rect id="sgGateCard" x="2" y="9" width="180" height="56" rx="8" stroke-width="1.5"/>
             <g id="sgGateIcon" transform="translate(0, 4)"></g>
             <text id="sgGateTitle" x="45" y="33" font-family="Inter, sans-serif" font-size="13" font-weight="600"></text>
-            <text id="sgGateSub" x="45" y="50" font-family="JetBrains Mono, monospace" font-size="10.2"></text>
+            <text id="sgGateSub" x="45" y="50" font-family="Martian Mono, monospace" font-size="10.2"></text>
 
             <line id="sgLinePre" x1="182" y1="37" x2="236" y2="37" stroke-width="2" stroke-linecap="round"/>
             <line id="sgLineMid" x1="248" y1="37" x2="285" y2="37" stroke-width="2"/>
@@ -2472,7 +2471,7 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
               <line x1="11" y1="12" x2="11" y2="24"/>
             </g>
             <text id="sgDockerTitle" x="392" y="33" font-family="Inter, sans-serif" font-size="12.6" font-weight="600">Docker box</text>
-            <text id="sgDockerSub" x="392" y="50" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600"></text>
+            <text id="sgDockerSub" x="392" y="50" font-family="Martian Mono, monospace" font-size="10" font-weight="600"></text>
           `;
         }
         return true;
@@ -2691,12 +2690,12 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
         xTicks.forEach(x => {
           const px = xScale(x);
           svg += `<line x1="${px}" y1="${pad.t}" x2="${px}" y2="${H - pad.b}" stroke="${p.line}" stroke-dasharray="3 5"/>`;
-          svg += `<text x="${px}" y="${H - pad.b + 17}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="${tickFs}" fill="${p.fg3}">${x}%</text>`;
+          svg += `<text x="${px}" y="${H - pad.b + 17}" text-anchor="middle" font-family="Martian Mono, monospace" font-size="${tickFs}" fill="${p.fg3}">${x}%</text>`;
         });
         [0, 25, 50, 75, 100].forEach(y => {
           const py = yScale(y);
           svg += `<line x1="${pad.l}" y1="${py}" x2="${W - pad.r}" y2="${py}" stroke="${p.line}" stroke-dasharray="3 5"/>`;
-          svg += `<text x="${pad.l - 8}" y="${py + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="${tickFs}" fill="${p.fg3}">${y}%</text>`;
+          svg += `<text x="${pad.l - 8}" y="${py + 4}" text-anchor="end" font-family="Martian Mono, monospace" font-size="${tickFs}" fill="${p.fg3}">${y}%</text>`;
         });
         svg += `<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="${p.line2}"/>`;
         svg += `<line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="${p.line2}"/>`;
@@ -2977,10 +2976,10 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
 
         let s = `<rect x="${cx}" y="${pad.t}" width="${W - pad.r - cx}" height="${ph}" fill="${p.dark ? 'rgba(126,189,194,0.09)' : 'rgba(187,68,48,0.07)'}"/>`;
         const rt = ci >= 7;
-        s += `<text x="${rt ? W - pad.r - 6 : cx + 6}" y="${pad.t + 13}" text-anchor="${rt ? 'end' : 'start'}" font-family="JetBrains Mono, monospace" font-size="${tFs}" font-weight="600" fill="${p.accent}">BLOCKED</text>`;
+        s += `<text x="${rt ? W - pad.r - 6 : cx + 6}" y="${pad.t + 13}" text-anchor="${rt ? 'end' : 'start'}" font-family="Martian Mono, monospace" font-size="${tFs}" font-weight="600" fill="${p.accent}">BLOCKED</text>`;
         [0, 15, 30, 45].forEach(val => {
           s += `<line x1="${pad.l}" y1="${ys(val)}" x2="${W - pad.r}" y2="${ys(val)}" stroke="${p.line}" stroke-dasharray="3 4"/>`;
-          s += `<text x="${pad.l - 7}" y="${ys(val) + 3.5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="${tFs}" fill="${p.fg3}">${val}%</text>`;
+          s += `<text x="${pad.l - 7}" y="${ys(val) + 3.5}" text-anchor="end" font-family="Martian Mono, monospace" font-size="${tFs}" fill="${p.fg3}">${val}%</text>`;
         });
         for (let i = 0; i < 10; i++) {
           const sp = (SWE_B[i] / 1228) * 100, ip = (ITB_B[i] / 5052) * 100, x0 = pad.l + i * bw, blk = i >= ci;
@@ -2989,7 +2988,7 @@ $ curl -s https://api.github.com/repos/... &amp;&amp; pip download ...
           const barW = Math.max(4, (bw - inset * 2 - gap) / 2);
           s += `<rect x="${x0 + inset}" y="${ys(sp)}" width="${barW}" height="${(sp / 52) * ph}" rx="2" fill="${p.jev}" opacity="${blk ? 0.95 : 0.45}"/>`;
           s += `<rect x="${x0 + inset + barW + gap}" y="${ys(ip)}" width="${barW}" height="${(ip / 52) * ph}" rx="2" fill="${p.red}" opacity="${blk ? 0.95 : 0.45}"/>`;
-          s += `<text x="${x0 + bw / 2}" y="${H - pad.b + 16}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="${tFs}" fill="${p.fg3}">.${i}</text>`;
+          s += `<text x="${x0 + bw / 2}" y="${H - pad.b + 16}" text-anchor="middle" font-family="Martian Mono, monospace" font-size="${tFs}" fill="${p.fg3}">.${i}</text>`;
         }
         s += `<line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="${p.line2}"/>`;
         s += `<line x1="${cx}" y1="${pad.t - 3}" x2="${cx}" y2="${H - pad.b}" stroke="${p.accent}" stroke-width="2" stroke-dasharray="4 3"/>`;
