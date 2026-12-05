@@ -1,7 +1,6 @@
 # Trust Issues
 
 [![Project Page](https://img.shields.io/badge/Project%20Page-5aumit.github.io%2Ftrust--issues-bb4430)](https://5aumit.github.io/trust-issues/)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/5aumit/trust-issues)
 
 ![Guardrail pipeline: a GitHub issue with injected text reaches mini-swe-agent, which emits Bash commands that guardrails allow or block](assets/guardrail-pipeline.png)
 
